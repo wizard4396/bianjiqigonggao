@@ -192,7 +192,11 @@ a{color:var(--primary);text-decoration:none;}
 .view-body pre{white-space:pre-wrap;overflow-wrap:anywhere;}
 /* 首段去掉默认上边距，标题才真正贴住正文 */
 .view-body > :first-child{margin-top:0;}
-.view-body h1,.view-body h2,.view-body h3{color:var(--text-1);font-size:17px;margin:12px 0 6px;}
+/* 三级标题必须能一眼分出层级：字号递进（24 / 21 / 18，正文 16，每级差 3px）+ 600 字重 + 递减的上下间距。
+   原先是三级共用 17px 且没设 font-weight，标题只比正文深一点颜色，视觉上和正文没区别 */
+.view-body h1{color:var(--text-1);font-size:24px;font-weight:600;line-height:1.4;margin:24px 0 12px;}
+.view-body h2{color:var(--text-1);font-size:21px;font-weight:600;line-height:1.4;margin:20px 0 8px;}
+.view-body h3{color:var(--text-1);font-size:18px;font-weight:600;line-height:1.4;margin:16px 0 6px;}
 .view-body ul,.view-body ol{padding-left:40px;}
 .view-body img{max-width:min(100%,640px);height:auto;vertical-align:middle;border-radius:var(--radius-s);}
 /* 详情页的「Markdown 源文」：把库里存的原文原样摊开，用来证明「正文以 MD 保存、展示时才解析」 */
