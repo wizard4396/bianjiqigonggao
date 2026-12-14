@@ -14,35 +14,42 @@
   --text-1:#1F2329; --text-2:#646A73; --text-3:#8F959E; --text-4:#C9CDD4;
   --border:#E5E6EB; --border-strong:#DEE0E3; --line:#F2F3F5;
   --radius-s:6px; --radius-m:8px; --radius-l:12px;
-  /* 详情正文内容宽 = 编辑区 .editor__area 内容宽（1440 视口实测 952px）；弹窗宽 = 该值 + 左右 padding 44 */
-  --view-cw:952px;
+  /* 详情正文内容宽 = 编辑区 .editor__area 内容宽；弹窗宽 = 该值 + 左右内边距 52。
+     编辑区宽随视口走（workspace 上限 1680），内容宽 ≈ 视口 − 474，
+     所以这里分档跟上，保证「编辑区正文宽 = 详情正文宽」始终成立 */
+  --view-cw:966px;
   --shadow-modal:0 8px 32px rgba(31,35,41,.12); --shadow-pop:0 4px 16px rgba(31,35,41,.12);
 }
+/* 小屏（1280 及以下）编辑区被压得更窄，token 跟着收一档，避免「详情正文比编辑区宽一大截」 */
+@media (max-width:1319px){:root{--view-cw:845px;}}
+@media (min-width:1500px){:root{--view-cw:1026px;}}
+@media (min-width:1560px){:root{--view-cw:1086px;}}
+@media (min-width:1620px){:root{--view-cw:1146px;}}
+@media (min-width:1680px){:root{--view-cw:1206px;}}
 /* === 2. 基础层 === */
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg-subtle);color:var(--text-1);font-size:14px;line-height:1.5;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg-subtle);color:var(--text-1);font-size:16px;line-height:1.5;}
 button{font-family:inherit;font-size:inherit;cursor:pointer;}
 input,select,textarea{font-family:inherit;font-size:inherit;color:var(--text-1);}
 [hidden]{display:none!important;}
 a{color:var(--primary);text-decoration:none;}
 /* === 3. 布局 === */
-.app-header{height:56px;background:var(--bg-page);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:20;}
-.brand{font-weight:600;font-size:16px;white-space:nowrap;}
-.brand span{font-size:11px;color:var(--text-3);font-weight:400;margin-left:6px;border:1px solid var(--border);border-radius:4px;padding:1px 5px;}
-.header-right{font-size:12px;color:var(--text-3);}
+.app-header{height:64px;background:var(--bg-page);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:20;}
+.brand{font-weight:600;font-size:18px;white-space:nowrap;}
+.brand span{font-size:13px;color:var(--text-3);font-weight:400;margin-left:6px;border:1px solid var(--border);border-radius:4px;padding:1px 5px;}
+.header-right{font-size:13px;color:var(--text-3);}
 .header-right a{color:var(--text-3);margin-left:4px;}
 .header-right a:hover{color:var(--primary);}
-.workspace{display:flex;align-items:flex-start;gap:16px;max-width:1400px;margin:20px auto;padding:0 20px;}
+/* 工作区上限 1680：宽屏（1920 / 2K）下编辑区正文能到 1206，接近实际后台的可用宽度；
+   视口不足时按视口收缩，历史栏 320 固定不变 */
+.workspace{display:flex;align-items:flex-start;gap:16px;max-width:1680px;margin:20px auto;padding:0 20px;}
 .editor-panel{flex:1;min-width:0;background:var(--bg-page);border:1px solid var(--border);border-radius:var(--radius-l);padding:22px 24px;}
-.history{width:300px;flex:0 0 300px;background:var(--bg-page);border:1px solid var(--border);border-radius:var(--radius-l);padding:18px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow-y:auto;}
+.history{width:320px;flex:0 0 320px;background:var(--bg-page);border:1px solid var(--border);border-radius:var(--radius-l);padding:20px;position:sticky;top:84px;max-height:calc(100vh - 104px);overflow-y:auto;}
 /* === 4. 组件层 === */
-.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:18px;}
-.panel-head h1{font-size:18px;margin:0;font-weight:600;}
-.panel-head .sub{font-size:12px;color:var(--text-3);}
 /* 顶部 tab：两个类目各一套草稿，切换不互相覆盖，不再靠一段说明文字解释 */
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px;}
-.tabs button{position:relative;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--text-3);font-size:14px;padding:8px 12px 10px;border-radius:var(--radius-s) var(--radius-s) 0 0;}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:20px;}
+.tabs button{position:relative;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--text-3);font-size:16px;padding:10px 14px 12px;border-radius:var(--radius-s) var(--radius-s) 0 0;}
 .tabs button:hover{color:var(--text-1);background:var(--bg-subtle);}
 .tabs button.is-on{color:var(--text-1);font-weight:500;}
 .tabs button.is-on:after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--primary);}
@@ -50,131 +57,159 @@ a{color:var(--primary);text-decoration:none;}
 .tab-dot--official{background:var(--primary);}
 .tab-dot--release{background:#722ED1;}
 .tab-dot[hidden]{display:none;}
-.field{margin-bottom:16px;}
-.field label{display:block;font-size:13px;color:var(--text-2);margin-bottom:6px;}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:15px;color:var(--text-2);margin-bottom:8px;}
 .field label em{color:var(--danger);font-style:normal;}
-.field .hint{color:var(--text-3);font-size:12px;margin-left:6px;}
-.field input[type=text],.field input:not([type]),.field select,.field textarea{width:100%;height:36px;border:1px solid var(--border);border-radius:var(--radius-s);padding:0 10px;background:var(--bg-page);}
-.field textarea{height:88px;padding:8px 10px;resize:vertical;}
-.field__err{color:var(--danger);font-size:12px;margin-top:4px;}
+.field input[type=text],.field input:not([type]),.field select,.field textarea{width:100%;height:40px;border:1px solid var(--border);border-radius:var(--radius-s);padding:0 10px;background:var(--bg-page);}
+.field textarea{height:100px;padding:8px 10px;resize:vertical;}
+.field__err{color:var(--danger);font-size:13px;margin-top:6px;}
 .field.is-error input,.field.is-error .editor__area{border-color:var(--danger);}
 .editor{border:1px solid var(--border);border-radius:var(--radius-s);overflow:hidden;}
-.toolbar{display:flex;flex-wrap:wrap;gap:2px;padding:6px;background:var(--bg-subtle);border-bottom:1px solid var(--border);}
-.toolbar button{min-width:32px;height:28px;padding:0 8px;border:1px solid transparent;background:transparent;border-radius:var(--radius-s);color:var(--text-2);}
-.toolbar button:hover{background:var(--bg-page);border-color:var(--border);color:var(--primary);}
-.toolbar button:disabled{opacity:.38;cursor:not-allowed;background:transparent;border-color:transparent;color:var(--text-2);}
-.toolbar-sep{width:1px;height:18px;background:var(--border);margin:0 4px;align-self:center;}
-/* 对齐：三条线图标，避免中文字按钮把工具栏撑换行 */
-.toolbar button[data-align]{padding:0;display:flex;align-items:center;justify-content:center;}
-.toolbar button[data-align] svg{width:16px;height:16px;}
-.toolbar button.is-on{background:var(--primary-weak);border-color:var(--primary);color:var(--primary);}
-.toolbar button.is-off{opacity:.38;cursor:not-allowed;background:transparent;border-color:transparent;color:var(--text-2);}
-.editor__area{min-height:260px;max-height:520px;overflow:auto;padding:14px 14px 14px 26px;outline:none;line-height:1.75;}
+/* MD 是唯一编辑态：一条工具条（格式 / 插入 / 视图）常驻，下面固定为左源码右预览的分栏 */
+.editor__hd{display:flex;align-items:stretch;background:var(--bg-subtle);border-bottom:1px solid var(--border);}
+.md-bar{display:flex;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 6px 12px;min-height:48px;}
+.md-bar__btns{display:flex;align-items:center;flex-wrap:wrap;gap:4px;flex:1;min-width:0;}
+.md-bar__btns button{min-width:34px;height:32px;padding:0 10px;font-size:14px;border:1px solid transparent;border-radius:var(--radius-s);background:transparent;color:var(--text-2);}
+.md-bar__btns button:hover{background:var(--bg-page);border-color:var(--border);color:var(--primary);}
+.md-bar__btns button.is-on{background:var(--primary-weak);border-color:var(--primary);color:var(--primary);}
+.md-bar__btns button:disabled{opacity:.38;cursor:not-allowed;background:transparent;border-color:transparent;}
+.md-bar__btns button .md-ico{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;}
+.md-bar__txt{font-size:13px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto;}
+.md-bar__txt:empty{display:none;}
+.md-bar__txt.is-warn{color:var(--danger);}
+.toolbar-sep{width:1px;height:18px;background:var(--border);margin:0 4px;align-self:center;flex:0 0 1px;}
+.editor__area{min-height:300px;max-height:600px;overflow:auto;padding:16px 16px 16px 30px;outline:none;line-height:1.75;}
 .editor__area:empty:before{content:attr(data-ph);color:var(--text-4);}
 .editor__area img{max-width:min(100%,640px);height:auto;vertical-align:middle;border-radius:var(--radius-s);}
 .editor__area blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--primary);background:var(--bg-subtle);color:var(--text-2);}
 .editor__area h1,.editor__area h2,.editor__area h3{margin:10px 0 6px;}
+/* 编辑区固定为「左源码 / 右实时预览」分栏，两侧等高、各自内部滚动。
+   预览直接复用 .view-body，保证「预览 = 详情页」；仅预览时内容宽落回 --view-cw */
+.md-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:600px;}
+.md-split.is-error{outline:2px solid var(--danger);outline-offset:-2px;}
+.md-split.is-preview-only{grid-template-columns:minmax(0,1fr);}
+.md-split.is-preview-only .md-source{display:none;}
+.md-split .md-source{width:100%;height:100%;margin:0;border:0;border-right:1px solid var(--border-strong);border-radius:0;
+  padding:16px 16px 16px 30px;resize:none;outline:none;background:var(--bg-page);color:var(--text-1);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.75;
+  white-space:pre-wrap;overflow-wrap:anywhere;}
+.md-split .md-source::placeholder{color:var(--text-4);}
+.md-preview{height:100%;overflow:auto;padding:16px 16px 16px 30px;background:var(--bg-page);}
+.md-preview .view-body{max-width:var(--view-cw);}
+/* 窄窗：右侧历史栏常驻后每栏只剩 300 上下，分栏放不下，自动收成「只显示源码」；
+   想看效果点工具条「仅预览」切过去（JS 同步把「分栏」置灰） */
+@media (max-width:1200px){
+  .md-split{grid-template-columns:minmax(0,1fr);}
+  .md-split .md-preview{display:none;}
+  .md-split.is-preview-only .md-preview{display:block;}
+}
+/* 上传中的图片在预览里占一块位置：进度条 / 失败后重试、移除 */
+.img-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:152px;margin:12px 0;padding:18px;border:1px dashed var(--border-strong);border-radius:var(--radius-s);background:var(--bg-subtle);color:var(--text-3);font-size:15px;}
+.img-state__bar{width:min(280px,80%);height:5px;border-radius:2px;background:var(--border);overflow:hidden;}
+.img-state__bar i{display:block;height:100%;background:var(--primary);transition:width .2s linear;}
+.img-state.is-fail{border-color:var(--danger);color:var(--danger);background:rgba(245,63,63,.04);}
+.img-state__acts{display:flex;gap:8px;}
+.img-state__acts button{height:30px;padding:0 12px;font-size:14px;border:1px solid currentColor;border-radius:var(--radius-s);background:transparent;color:inherit;cursor:pointer;}
+.img-state__acts button:hover{background:var(--bg-page);}
+/* 分栏窄栏里表格不再保底 64px，避免 3 列以上就出横向滚动条 */
+.md-split:not(.is-preview-only) .view-body table th,
+.md-split:not(.is-preview-only) .view-body table td{min-width:0;padding:7px 10px;}
 /* 表格：编辑区 + 详情弹窗共用（宽度按内容自适应，不撑满编辑区） */
-.editor__area table,.view-body table{border-collapse:collapse;width:auto;max-width:100%;margin:10px 0;font-size:13px;}
-.editor__area table th,.editor__area table td,.view-body table th,.view-body table td{border:1px solid var(--border-strong);padding:7px 12px;min-width:64px;max-width:300px;vertical-align:top;word-break:break-word;text-align:left;}
+.editor__area table,.view-body table{border-collapse:collapse;width:auto;max-width:100%;margin:12px 0;font-size:15px;}
+.editor__area table th,.editor__area table td,.view-body table th,.view-body table td{border:1px solid var(--border-strong);padding:8px 14px;min-width:72px;max-width:340px;vertical-align:top;word-break:break-word;text-align:left;}
 .editor__area table th,.view-body table th{background:var(--bg-subtle);font-weight:600;color:var(--text-1);}
 .editor__area table td:focus,.view-body table td:focus{outline:2px solid var(--primary-weak);}
 /* 空单元格给浅色占位提示，避免大片空白格子 */
 .editor__area table td:empty:after,.view-body table td:empty:after{content:"—";color:var(--text-4);}
-/* 表格整体拖拽：手柄常驻显示在表格左侧，不依赖 hover，也不进入正文 innerHTML */
-#tableHandles{position:fixed;inset:0;pointer-events:none;z-index:60;}
-.table-handle{position:fixed;display:flex;align-items:center;justify-content:center;width:22px;height:28px;border:1px solid var(--primary);border-radius:6px;background:var(--bg-page);color:var(--primary);font-size:13px;line-height:1;letter-spacing:-1px;cursor:grab;user-select:none;box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:auto;transition:box-shadow .12s,background .12s;}
-.table-handle:hover{background:var(--primary-weak);box-shadow:0 4px 14px rgba(0,0,0,.18);}
-.table-handle:after{content:"拖动";position:absolute;left:50%;transform:translateX(-50%);top:-20px;white-space:nowrap;font-size:11px;letter-spacing:0;color:var(--primary);background:var(--bg-page);border:1px solid var(--primary);border-radius:4px;padding:1px 5px;opacity:0;pointer-events:none;transition:opacity .12s;}
-.table-handle:hover:after{opacity:1;}
-.table-block-dragging{opacity:.4;}
-#fBody.is-dragging-active{cursor:grabbing;}
-#fBody.is-dragging-active table td{cursor:grabbing;}
-.drop-indicator{position:fixed;height:2px;background:var(--primary);border-radius:2px;pointer-events:none;display:none;z-index:150;}
-.drop-indicator:after{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--primary);}
-.drop-indicator.is-same{background:var(--border-strong);}
-.drop-indicator.is-same:after{background:var(--border-strong);}
-.drop-indicator.is-same:before{content:"当前位置 · 继续拖动可移动";position:absolute;right:0;top:-20px;font-size:11px;line-height:16px;color:var(--text-4);background:var(--bg-page);padding:0 4px;border-radius:3px;}
-.drag-ghost{position:fixed;z-index:151;pointer-events:none;opacity:.85;padding:4px 10px;border:1px solid var(--primary);border-radius:var(--radius-s);background:var(--bg-page);color:var(--primary);font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.08);}
-.inline-panel{border:1px solid var(--border);background:var(--bg-subtle);border-radius:var(--radius-s);padding:12px;margin-top:10px;}
+.inline-panel{border:1px solid var(--border);background:var(--bg-subtle);border-radius:var(--radius-s);padding:14px;margin-top:12px;}
 .inline-panel .row{display:flex;gap:8px;align-items:center;}
-.inline-panel input{flex:1;height:32px;border:1px solid var(--border);border-radius:var(--radius-s);padding:0 10px;background:var(--bg-page);}
-.inline-panel input[type=number]{flex:0 0 88px;}
-.inline-panel textarea{width:100%;height:110px;border:1px solid var(--border);border-radius:var(--radius-s);padding:8px 10px;background:var(--bg-page);resize:vertical;}
-.inline-panel .tip{font-size:12px;color:var(--text-3);margin-top:8px;}
+.inline-panel input{flex:1;height:36px;border:1px solid var(--border);border-radius:var(--radius-s);padding:0 10px;background:var(--bg-page);}
+.inline-panel input[type=number]{flex:0 0 100px;}
+.inline-panel textarea{width:100%;height:126px;border:1px solid var(--border);border-radius:var(--radius-s);padding:8px 10px;background:var(--bg-page);resize:vertical;}
+.inline-panel .tip{font-size:13px;color:var(--text-3);margin-top:10px;}
 .form-foot{display:flex;align-items:center;gap:14px;padding-top:6px;border-top:1px solid var(--line);}
-.fb-btn{height:34px;padding:0 16px;border:1px solid var(--border-strong);border-radius:var(--radius-s);background:var(--bg-page);color:var(--text-1);}
+.fb-btn{height:40px;padding:0 18px;border:1px solid var(--border-strong);border-radius:var(--radius-s);background:var(--bg-page);color:var(--text-1);}
 .fb-btn:hover{background:var(--bg-hover);}
 .fb-btn--primary{background:var(--primary);border-color:var(--primary);color:#fff;}
 .fb-btn--primary:hover{background:var(--primary-hover);border-color:var(--primary-hover);}
-.fb-btn--sm{height:26px;padding:0 10px;font-size:12px;}
+.fb-btn--sm{height:30px;padding:0 12px;font-size:14px;}
 /* 历史侧栏：只列当前 tab 这一类，标题右侧标明是哪一类 */
-.history__hd{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px;}
-.history__cat{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:400;color:var(--text-3);}
+.history__hd{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px;}
+.history__cat{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:400;color:var(--text-3);}
 .dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:0 0 7px;}
 .dot--official{background:var(--primary);}
 .dot--release{background:#722ED1;}
 /* 历史列表：年 → 月 → 日 → 条目 四级折叠（与存量系统一致），条目 = 标题（最多两行）+ 下方完整发布时刻 */
 .hist-mgroup,.hist-dgroup{position:relative;}
 .hist-yhead,.hist-mhead,.hist-dhead{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:transparent;border-radius:var(--radius-s);}
-.hist-yhead{font-size:12px;font-weight:500;color:var(--text-2);padding:8px 10px 8px 6px;}
-.hist-mhead{font-size:12px;color:var(--text-3);padding:6px 10px 6px 14px;}
+.hist-yhead{font-size:14px;font-weight:500;color:var(--text-2);padding:10px 12px 10px 8px;}
+.hist-mhead{font-size:14px;color:var(--text-3);padding:7px 12px 7px 16px;}
 /* 日头再退一级：11px、更浅、caret 缩小，避免四层头压过条目本身 */
-.hist-dhead{font-size:11px;color:var(--text-3);padding:5px 10px 5px 22px;}
-.hist-dhead .hist-caret{flex-basis:3px;border-left-width:3px;border-top-width:3px;border-bottom-width:3px;}
+.hist-dhead{font-size:13px;color:var(--text-3);padding:6px 12px 6px 26px;}
+.hist-dhead .hist-caret{flex-basis:4px;border-left-width:4px;border-top-width:4px;border-bottom-width:4px;}
 .hist-yhead:hover,.hist-mhead:hover,.hist-dhead:hover{background:var(--primary-weak);color:var(--primary);}
-.hist-caret{flex:0 0 4px;width:0;height:0;border-left:4px solid var(--text-4);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;transition:transform .15s;}
+.hist-caret{flex:0 0 5px;width:0;height:0;border-left:5px solid var(--text-4);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s;}
 [aria-expanded="true"] > .hist-caret{transform:rotate(90deg);}
-.hist-item{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;border:0;background:transparent;color:var(--text-2);padding:6px 10px 6px 30px;border-radius:var(--radius-s);font-size:13px;line-height:1.45;word-break:break-word;}
+.hist-item{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;border:0;background:transparent;color:var(--text-2);padding:7px 12px 7px 34px;border-radius:var(--radius-s);font-size:15px;line-height:1.45;word-break:break-word;}
 .hist-item:hover{background:var(--primary-weak);color:var(--primary);}
 .hist-item__txt{width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:pretty;}
 /* 标题正下方：完整发布时刻（年月日时分秒），11px 等宽数字，弱一级不抢标题 */
-.hist-item__meta{font-size:11px;color:var(--text-4);font-variant-numeric:tabular-nums;}
+.hist-item__meta{font-size:13px;color:var(--text-4);font-variant-numeric:tabular-nums;}
 .hist-item:hover .hist-item__meta{color:var(--primary);}
 /* 存量（旧版系统）公告：条目文字降一级，与新增公告形成轻微层次差 */
 .hist-item.is-legacy{color:var(--text-3);}
 .hist-mlist,.hist-dlist,.hist-items{padding-left:0;}
-.hist-empty{font-size:12px;color:var(--text-4);padding:4px 10px;}
+.hist-empty{font-size:13px;color:var(--text-4);padding:5px 12px;}
 /* 只读详情弹窗：标题与徽标在上，正文装进「和编辑区正文同款的框」里（只有框，没有工具栏） */
-.mask{position:fixed;inset:0;background:rgba(31,35,41,.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:56px 20px;overflow:auto;}
-/* 弹窗宽 = 正文内容宽 952 + 阅读框左 26 / 右 14 + 框线 2 + 弹窗左右内边距 44 = token + 86；小窗口 max-width 兜底 */
-.modal{position:relative;background:var(--bg-page);border-radius:var(--radius-l);box-shadow:var(--shadow-modal);width:calc(var(--view-cw) + 86px);max-width:100%;}
-.modal__close{position:absolute;top:14px;right:16px;z-index:2;border:0;background:transparent;color:var(--text-3);font-size:20px;line-height:1;padding:2px 6px;}
+.mask{position:fixed;inset:0;background:rgba(31,35,41,.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:64px 20px;overflow:auto;}
+/* 弹窗宽 = 正文内容宽（--view-cw）+ 阅读框左 30 / 右 16 + 框线 2 + 弹窗左右内边距 52 = token + 100；小窗口 max-width 兜底 */
+.modal{position:relative;background:var(--bg-page);border-radius:var(--radius-l);box-shadow:var(--shadow-modal);width:calc(var(--view-cw) + 100px);max-width:100%;}
+.modal__close{position:absolute;top:16px;right:18px;z-index:2;border:0;background:transparent;color:var(--text-3);font-size:22px;line-height:1;padding:2px 6px;}
 .modal__close:hover{color:var(--text-1);}
-.modal__body{padding:22px;}
-.modal__foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;border-top:1px solid var(--border);}
-.view-foot__meta{font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.modal__body{padding:26px;}
+.modal__foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 26px;border-top:1px solid var(--border);}
+.view-foot__meta{font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .view-foot__author{color:var(--text-3);}
 .view-foot__sep{margin:0 6px;color:var(--text-4);}
-.view-foot__time{font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums;}
+.view-foot__time{font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums;}
 /* 标题行：徽标固定在左，标题占满剩余宽度；标题两行时徽标保持贴顶 */
 .view-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
 .view-head__badges{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-top:2px;}
-.view-title{flex:1;min-width:0;font-size:18px;font-weight:600;line-height:1.4;color:var(--text-1);margin:0;padding-right:28px;overflow-wrap:anywhere;}
+.view-title{flex:1;min-width:0;font-size:20px;font-weight:600;line-height:1.4;color:var(--text-1);margin:0;padding-right:28px;overflow-wrap:anywhere;}
 /* 阅读框：边框 / 圆角 / 内边距 / 最大高度全部与编辑区正文框一致（左 26 右 14），只去掉工具栏和编辑能力；
    不做灰底——灰底会压低正文对比度、把表头与引用块衬脏，只读语义由「无工具栏 + 不可编辑」承担，边框只负责表明这是一整段正文 */
-.view-frame{border:1px solid var(--border);border-radius:var(--radius-s);padding:14px 14px 14px 26px;max-height:520px;overflow:auto;}
+.view-frame{border:1px solid var(--border);border-radius:var(--radius-s);padding:16px 16px 16px 30px;max-height:600px;overflow:auto;}
 /* 编辑区与阅读框用同一档细滚动条：长文被框高截断时，能一眼看出「里面还能滚」 */
 .editor__area,.view-frame{scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent;}
 .editor__area::-webkit-scrollbar,.view-frame::-webkit-scrollbar{width:8px;height:8px;}
 .editor__area::-webkit-scrollbar-thumb,.view-frame::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px;}
 .editor__area::-webkit-scrollbar-track,.view-frame::-webkit-scrollbar-track{background:transparent;}
-.view-body{color:var(--text-2);line-height:1.75;}
+/* 正文容器：overflow-wrap 是继承属性，写在这里一次覆盖 p / li / blockquote / a / code / td 全部子元素。
+   用 break-word 而非 anywhere：只在整行确实溢出时才断，正常长度的 URL 不会被无谓切开；
+   左侧源码框仍保留 anywhere（textarea 需要更激进的断行）。两栏折行点不会逐行对齐，这是分栏的固有差异 */
+.view-body{color:var(--text-2);line-height:1.75;overflow-wrap:break-word;}
+/* 存量数据若有 <pre> 直通块，默认 white-space:pre 会横向溢出，这里兜底 */
+.view-body pre{white-space:pre-wrap;overflow-wrap:anywhere;}
 /* 首段去掉默认上边距，标题才真正贴住正文 */
 .view-body > :first-child{margin-top:0;}
-.view-body h1,.view-body h2,.view-body h3{color:var(--text-1);font-size:15px;margin:12px 0 6px;}
+.view-body h1,.view-body h2,.view-body h3{color:var(--text-1);font-size:17px;margin:12px 0 6px;}
 .view-body ul,.view-body ol{padding-left:40px;}
 .view-body img{max-width:min(100%,640px);height:auto;vertical-align:middle;border-radius:var(--radius-s);}
+/* 详情页的「Markdown 源文」：把库里存的原文原样摊开，用来证明「正文以 MD 保存、展示时才解析」 */
+.view-md{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.7;
+  white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-2);}
+.view-md--empty{color:var(--text-4);font-family:inherit;font-size:15px;}
+.modal__foot-btns{display:flex;align-items:center;gap:8px;flex:0 0 auto;}
 .view-body blockquote{margin:10px 0;padding:6px 12px;border-left:3px solid var(--primary);background:var(--bg-subtle);}
-.fb-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;white-space:nowrap;}
+.fb-badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:13px;white-space:nowrap;}
 .fb-badge--official{background:var(--primary-weak);color:var(--primary);}
 .fb-badge--release{background:#F5E8FF;color:#722ED1;}
 .fb-badge--legacy{background:var(--bg-subtle);color:var(--text-3);}
-.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--text-1);color:#fff;padding:10px 18px;border-radius:var(--radius-s);z-index:200;box-shadow:var(--shadow-pop);font-size:13px;}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--text-1);color:#fff;padding:12px 20px;border-radius:var(--radius-s);z-index:200;box-shadow:var(--shadow-pop);font-size:15px;}
 .toast--success{background:var(--success);}
 .toast--warn{background:var(--warning);}
 /* === 5. 工具类 === */
-.mt-8{margin-top:8px;}.t-muted{color:var(--text-3);font-size:12px;}
+.mt-8{margin-top:8px;}.t-muted{color:var(--text-3);font-size:13px;}
 </style>
 </head>
 <body>
@@ -186,11 +221,6 @@ a{color:var(--primary);text-decoration:none;}
 <main class="workspace">
   <!-- 左侧：直接编辑 -->
   <section class="editor-panel">
-    <div class="panel-head">
-      <h1>编辑公告</h1>
-      <span class="sub">顶部 tab 各留一份草稿 · 发布后自动清空，可继续写下一条</span>
-    </div>
-
     <div class="tabs" id="targetTabs" role="tablist">
       <button type="button" role="tab" data-target="official" aria-selected="true" class="is-on">官方公告<span class="tab-dot tab-dot--official" id="tabDotOfficial" hidden title="有未发布草稿"></span></button>
       <button type="button" role="tab" data-target="release" aria-selected="false">版本更新<span class="tab-dot tab-dot--release" id="tabDotRelease" hidden title="有未发布草稿"></span></button>
@@ -203,32 +233,32 @@ a{color:var(--primary);text-decoration:none;}
     </div>
 
     <div class="field" id="wrapBody">
-      <label>正文 <em>*</em><span class="hint">支持加粗 / 链接 / 图片 / 列表；可直接粘贴 Markdown 文本</span></label>
+      <label>正文 <em>*</em></label>
       <div class="editor">
-        <div class="toolbar" id="toolbar">
-          <button type="button" id="btnUndo" title="撤销上一步（Ctrl+Z）">↶ 撤销</button>
-          <button type="button" id="btnRedo" title="重做（Ctrl+Y）">↷ 重做</button>
-          <span class="toolbar-sep"></span>
-          <button type="button" data-cmd="bold" title="加粗"><b>B</b></button>
-          <button type="button" data-cmd="italic" title="斜体"><i>I</i></button>
-          <button type="button" data-cmd="underline" title="下划线"><u>U</u></button>
-          <button type="button" data-align="left" title="左对齐">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 3.5h12M2 8h8M2 12.5h12"/></svg>
-          </button>
-          <button type="button" data-align="center" title="居中">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 3.5h12M4 8h8M2 12.5h12"/></svg>
-          </button>
-          <button type="button" data-align="right" title="右对齐">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 3.5h12M6 8h8M2 12.5h12"/></svg>
-          </button>
-          <span class="toolbar-sep"></span>
-          <button type="button" data-cmd="insertUnorderedList" title="无序列表">• 列表</button>
-          <button type="button" id="btnLink" title="插入链接">链接</button>
-          <button type="button" id="btnImage" title="插入图片">图片</button>
-          <button type="button" id="btnTable" title="插入表格">表格</button>
-          <button type="button" id="btnMd" title="导入 Markdown">MD 导入</button>
+        <div class="editor__hd">
+          <div class="md-bar" id="mdBar">
+            <span class="md-bar__btns">
+              <button type="button" data-wrap="bold" title="加粗（Ctrl+B）"><b>B</b></button>
+              <button type="button" data-wrap="italic" title="斜体（Ctrl+I）"><i>I</i></button>
+              <button type="button" data-wrap="strike" title="删除线"><s>S</s></button>
+              <button type="button" data-wrap="code" title="行内代码"><span class="md-ico">&lt;/&gt;</span></button>
+              <span class="toolbar-sep"></span>
+              <button type="button" id="btnLink" title="插入链接">链接</button>
+              <button type="button" id="btnImage" title="上传图片">图片</button>
+              <button type="button" id="btnTable" title="插入表格">表格</button>
+              <span class="toolbar-sep"></span>
+              <button type="button" id="btnMdSplit" class="is-on" title="左边写、右边看">分栏</button>
+              <button type="button" id="btnMdPreview" title="收起源码，只看预览">仅预览</button>
+            </span>
+            <span class="md-bar__txt" id="mdStatus"></span>
+          </div>
         </div>
-        <div class="editor__area" id="fBody" contenteditable="true" data-ph="在这里撰写公告正文…"></div>
+        <!-- 富文本容器保留为「发布时的离屏渲染载体」：md → html 后在它身上做段落/图片规整，再取 bodyHtml -->
+        <div class="editor__area" id="fBody" hidden></div>
+        <div class="md-split" id="mdSplit">
+          <textarea class="md-source" id="mdSource" spellcheck="false" placeholder="在这里写 Markdown…&#10;&#10;## 标题&#10;- 列表项&#10;**加粗** / [链接](https://example.com)&#10;| 表头 | 表头 |&#10;&#10;图片可拖入、粘贴，或点上方「图片」上传"></textarea>
+          <div class="md-preview" id="mdPreview"><div class="view-body" id="mdPreviewBody"></div></div>
+        </div>
       </div>
       <div class="field__err" id="errBody"></div>
 
@@ -243,11 +273,10 @@ a{color:var(--primary);text-decoration:none;}
 
       <div class="inline-panel" id="imgPanel" hidden>
         <div class="row">
-          <input type="text" id="imgUrl" placeholder="图片地址或本地路径">
-          <button type="button" class="fb-btn fb-btn--primary fb-btn--sm" id="btnImgOk">插入图片</button>
+          <input type="file" id="imgFile" accept="image/png,image/jpeg,image/gif,image/webp">
           <button type="button" class="fb-btn fb-btn--sm" id="btnImgCancel">取消</button>
         </div>
-        <div class="tip">正式环境：图片须上传服务端，不保留本地路径 / base64。本 Demo 统一以占位图演示「模拟上传」。</div>
+        <div class="tip">选好文件立刻开始上传：Demo 模拟约 1 秒返回 CDN 短链，文件名带 <code>fail</code> 可模拟失败。也可以把图片拖进源码框，或直接粘贴截图。</div>
       </div>
 
       <div class="inline-panel" id="tablePanel" hidden>
@@ -260,15 +289,6 @@ a{color:var(--primary);text-decoration:none;}
           <button type="button" class="fb-btn fb-btn--sm" id="btnTableCancel">取消</button>
         </div>
         <div class="tip">生成 1 行表头 + 指定数据行的空表格，插入到光标位置；单元格内容可直接编辑。</div>
-      </div>
-
-      <div class="inline-panel" id="mdPanel" hidden>
-        <textarea id="mdText" placeholder="在此粘贴 Markdown 文本，例如：&#10;## 新增&#10;- 支持富文本排版&#10;- 支持图片与链接"></textarea>
-        <div class="row mt-8">
-          <button type="button" class="fb-btn fb-btn--primary fb-btn--sm" id="btnMdOk">转换为富文本并插入</button>
-          <button type="button" class="fb-btn fb-btn--sm" id="btnMdCancel">取消</button>
-        </div>
-        <div class="tip">一次性转换，转换后可直接用工具栏编辑；不支持反向转回 Markdown。</div>
       </div>
     </div>
 
@@ -299,15 +319,15 @@ a{color:var(--primary);text-decoration:none;}
     </div>
     <div class="modal__foot">
       <span class="view-foot__meta" id="viewFootMeta"></span>
-      <button class="fb-btn" id="btnViewCloseFoot">关闭</button>
+      <span class="modal__foot-btns">
+        <button class="fb-btn fb-btn--sm" id="btnViewMd" title="看这条公告在库里存的是什么">Markdown 源文</button>
+        <button class="fb-btn" id="btnViewCloseFoot">关闭</button>
+      </span>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" hidden></div>
-<div id="tableHandles"></div>
-<div class="drop-indicator" id="dropIndicator"></div>
-<div class="drag-ghost" id="dragGhost" hidden>⋮⋮ 表格（拖动中）</div>
 
 <script>
 /* === 1. 常量 === */
@@ -316,7 +336,9 @@ const TARGET_LABEL = { official: "官方公告", release: "版本更新" };
 const TARGET_UNIT = { official: "公告", release: "更新" };
 /* 正式版取当前登录人；demo 用一个固定值，让新数据与存量在详情页字段一致 */
 const CURRENT_USER = "运营管理员";
-const IMG_PLACEHOLDER = "data:image/svg+xml;charset=utf-8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'><rect width='640' height='360' fill='#E8F0FF'/><text x='320' y='188' text-anchor='middle' fill='#3370FF' font-size='22'>演示图片（模拟已上传服务端）</text></svg>");
+/* 演示用占位图。正式环境这里会是 CDN 短链（约 60 字符），
+   data URI 只用于离线演示；刻意压短，免得切到 MD 后源码里全是编码串 */
+const IMG_PLACEHOLDER = "data:image/svg+xml;charset=utf-8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'><rect width='640' height='360' fill='#E8F0FF'/><text x='320' y='190' text-anchor='middle' fill='#3370FF' font-size='20'>示意图</text></svg>");
 
 /* === 2. 工具函数 === */
 function $(sel){ return document.querySelector(sel); }
@@ -335,18 +357,37 @@ function fmtFull(ts){
 function escapeHtml(s){
   return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
+/* 行内解析：顺序是 转义占位 → 行内代码 → 加粗 → 斜体 → 删除线 → 链接。
+   反斜杠转义只认 \ * ` ~ [ 五个字符，够 htmlToMd 把字面星号/反引号安全送回来。
+   斜体只认 *，不认 _：公告里 snake_case、文件名太多，_ 优先给字面量。
+   前置 [^\w*] + 后置 (?![\w*]) 是为了不让 3*4*5 这种算式被当成斜体。 */
 function inlineMd(s){
-  return escapeHtml(s)
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
+  const esc = [];
+  function hold(txt){ esc.push(txt); return "\u0001" + (esc.length - 1) + "\u0001"; }
+  let out = escapeHtml(s).replace(/\\([\\`*~\[\]])/g, function(m, c){ return hold(c); });
+  out = out.replace(/`([^`]+)`/g, function(m, inner){ return "<code>" + hold(inner) + "</code>"; })
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, function(m,t,u){
+    .replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?![\w*])/g, function(m, pre, txt){ return pre + "<em>" + txt + "</em>"; })
+    .replace(/~~([^~]+)~~/g, "<s>$1</s>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, function(m, txt, u){
       const url = /^https?:\/\//i.test(u) ? u : "#";
-      return "<a href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">" + t + "</a>";
+      return "<a href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">" + txt + "</a>";
     });
+  return out.replace(/\u0001(\d+)\u0001/g, function(m, i){ return esc[Number(i)]; });
 }
-/* 表格行拆列：去掉首尾 |，按未转义的 | 切分 */
+/* 表格行拆列：去掉首尾 |，按未转义的 | 切分；\| 是单元格内的竖线字面量 */
 function splitTableRow(line){
-  return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c){ return c.trim(); });
+  const s = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+  const cells = [];
+  let cur = "";
+  for (let i = 0; i < s.length; i++){
+    const ch = s.charAt(i);
+    if (ch === "\\" && s.charAt(i + 1) === "|"){ cur += "|"; i++; continue; }
+    if (ch === "|"){ cells.push(cur.trim()); cur = ""; continue; }
+    cur += ch;
+  }
+  cells.push(cur.trim());
+  return cells;
 }
 /* GFM 分隔行判定：| --- | :---: | ---: | */
 function isTableDivider(line){
@@ -367,14 +408,14 @@ function buildTable(headLine, divLine, bodyLines){
   const colCount = heads.length;
   const th = heads.map(function(c,i){
     const a = aligns[i] || "left";
-    return "<th style=\"text-align:" + a + "\">" + (c ? inlineMd(c) : "&nbsp;") + "</th>";
+    return "<th style=\"text-align:" + a + "\">" + (c ? mdToHtmlInline(c) : "&nbsp;") + "</th>";
   }).join("");
   const rows = bodyLines.map(function(line){
     const cells = splitTableRow(line);
     const tds = [];
     for (let i = 0; i < colCount; i++){
       const a = aligns[i] || "left";
-      tds.push("<td style=\"text-align:" + a + "\">" + (cells[i] ? inlineMd(cells[i]) : "&nbsp;") + "</td>");
+      tds.push("<td style=\"text-align:" + a + "\">" + (cells[i] ? mdToHtmlInline(cells[i]) : "&nbsp;") + "</td>");
     }
     return "<tr>" + tds.join("") + "</tr>";
   }).join("");
@@ -391,6 +432,38 @@ function mdToHtml(md){
     const t = lines[i].trim();
     let m;
     if (!t){ flushPara(); closeList(); continue; }
+    /* 原始 HTML 行（我们自己在 htmlToMd 里塞的直通块）：白名单净化后原样落回 */
+    if (isRawHtmlLine(t)){ flushPara(); closeList(); out.push(sanitizeHtmlLine(t)); continue; }
+    /* Markdown 图片：独占一行 → 独立段落，正好对上「图片独占一段」的展示规则。
+       上传中的令牌（pending://N / failed://N）渲染成占位块，带进度或重试按钮；
+       地址不在白名单里的（javascript: 等）不当图片处理，原样显示成文本 */
+    if ((m = t.match(/^!\[([^\]]*)\]\(\s*([^)\s]+)\s*\)$/))){
+      flushPara(); closeList();
+      const src = m[2];
+      const tk = src.match(/^(pending|failed):\/\/(\d+)$/i);
+      if (tk){
+        const id = Number(tk[2]);
+        const rec = typeof UPLOADS !== "undefined" && UPLOADS.get ? UPLOADS.get(id) : null;
+        const label = m[1] ? escapeHtml(m[1]) + " · " : "";
+        if (tk[1].toLowerCase() === "pending"){
+          const pct = rec && rec.progress ? Math.min(99, Math.round(rec.progress)) : 0;
+          out.push("<div class=\"img-state\" data-token=\"" + id + "\">上传中 " + label + pct + "%" +
+            "<span class=\"img-state__bar\"><i style=\"width:" + Math.max(6, pct) + "%\"></i></span></div>");
+        } else {
+          out.push("<div class=\"img-state is-fail\" data-token=\"" + id + "\">" +
+            (rec && rec.error ? escapeHtml(rec.error) : "图片上传失败") +
+            "<span class=\"img-state__acts\">" +
+              "<button type=\"button\" data-act=\"retry\">重试</button>" +
+              "<button type=\"button\" data-act=\"remove\">移除</button>" +
+            "</span></div>");
+        }
+        continue;
+      }
+      out.push(isSafeImgSrc(src)
+        ? "<p><img src=\"" + escapeHtml(src) + "\" alt=\"" + escapeHtml(m[1] || "") + "\"></p>"
+        : "<p>" + escapeHtml(t) + "</p>");
+      continue;
+    }
     /* GFM 表格：当前行含 | 且下一行是分隔行 */
     if (/\|/.test(t) && i + 1 < lines.length && isTableDivider(lines[i + 1])){
       flushPara(); closeList();
@@ -403,15 +476,471 @@ function mdToHtml(md){
       out.push(buildTable(headLine, divLine, body));
       continue;
     }
-    if ((m = t.match(/^(#{1,6})\s+(.*)$/))){ flushPara(); closeList(); const lv = Math.min(m[1].length, 3); out.push("<h" + lv + ">" + inlineMd(m[2]) + "</h" + lv + ">"); continue; }
-    if ((m = t.match(/^[-*+]\s+(.*)$/))){ flushPara(); if(list !== "ul"){ closeList(); out.push("<ul>"); list = "ul"; } out.push("<li>" + inlineMd(m[1]) + "</li>"); continue; }
-    if ((m = t.match(/^\d+\.\s+(.*)$/))){ flushPara(); if(list !== "ol"){ closeList(); out.push("<ol>"); list = "ol"; } out.push("<li>" + inlineMd(m[1]) + "</li>"); continue; }
-    if ((m = t.match(/^>\s?(.*)$/))){ flushPara(); closeList(); out.push("<blockquote>" + inlineMd(m[1]) + "</blockquote>"); continue; }
-    closeList(); para.push(inlineMd(t));
+    if ((m = t.match(/^(#{1,6})\s+(.*)$/))){ flushPara(); closeList(); const lv = Math.min(m[1].length, 3); out.push("<h" + lv + ">" + mdToHtmlInline(m[2]) + "</h" + lv + ">"); continue; }
+    if ((m = t.match(/^[-*+]\s+(.*)$/))){ flushPara(); if(list !== "ul"){ closeList(); out.push("<ul>"); list = "ul"; } out.push("<li>" + mdToHtmlInline(m[1]) + "</li>"); continue; }
+    if ((m = t.match(/^\d+\.\s+(.*)$/))){ flushPara(); if(list !== "ol"){ closeList(); out.push("<ol>"); list = "ol"; } out.push("<li>" + mdToHtmlInline(m[1]) + "</li>"); continue; }
+    if ((m = t.match(/^>\s?(.*)$/))){ flushPara(); closeList(); out.push("<blockquote>" + mdToHtmlInline(m[1]) + "</blockquote>"); continue; }
+    closeList(); para.push(mdToHtmlInline(t));
   }
   flushPara(); closeList();
   return out.join("");
 }
+/* === 2.4 富文本 → Markdown：只转 mdToHtml 能吃回的语法，其余整块 HTML 直通 ===
+   目标不是「最漂亮的 MD」，而是「转过去还能原样转回来」：
+   图片、斜体、下划线、h4-h6、嵌套列表、多行引用、块级对齐、合并单元格表格等，
+   一律把整块 outerHTML 压成单行塞进 MD；mdToHtml 侧按白名单净化后原样吃回。 */
+/* 只有块级直通块（整段 outerHTML 压成一行）才走「整行按 HTML 落回」；
+   行内标签（u / em / s / span）不再触发整行直通，交给 mdToHtmlInline 与 MD 语法混排。 */
+const RAW_LINE_RE = /^<\/?(p|div|h[1-6]|ul|ol|li|blockquote|pre|hr|table|thead|tbody|tfoot|tr|th|td|img)\b/i;
+const MD_HTML_TAGS = new Set(["P","DIV","BR","H1","H2","H3","H4","H5","H6","UL","OL","LI","BLOCKQUOTE","PRE","HR","TABLE","THEAD","TBODY","TFOOT","TR","TH","TD","STRONG","B","EM","I","U","S","CODE","A","IMG","SPAN"]);
+const MD_VOID_TAGS = new Set(["BR","HR","IMG"]);
+/* 段落里允许与 MD 语法混排的行内标签（白名单外的一律转义成可见文本） */
+const MD_INLINE_TAG_RE = /<\/?(?:strong|b|em|i|u|s|del|code|a|br|span)\b[^>]*>/gi;
+const MD_INLINE_TAGS = new Set(["STRONG","B","EM","I","U","S","DEL","CODE","A","BR","SPAN"]);
+const MD_LINE_PREFIX_RE = /^(#{1,6}\s|[-*+]\s|\d+\.\s|>)/;
+const MD_BLOCK_IN_BLOCK = "img,table,ul,ol,blockquote,pre,hr,h1,h2,h3,h4,h5,h6,div";
+
+function isRawHtmlLine(line){ return RAW_LINE_RE.test(String(line || "").trim()); }
+
+/* 只认 inline text-align：编辑区对齐就是这么存的，不含 class / computedStyle */
+function alignOf(el){
+  if (!el || el.nodeType !== 1) return "";
+  const m = (el.getAttribute("style") || "").match(/text-align\s*:\s*(left|center|right|start|end)/i);
+  if (m){
+    const v = m[1].toLowerCase();
+    return v === "start" ? "left" : v === "end" ? "right" : v;
+  }
+  const attr = (el.getAttribute("align") || "").toLowerCase();
+  return /^(left|center|right)$/.test(attr) ? attr : "";
+}
+function onlyTextAlign(styleText){
+  const m = String(styleText || "").match(/text-align\s*:\s*(left|center|right|start|end)/i);
+  if (!m) return "";
+  const v = m[1].toLowerCase();
+  return "text-align:" + (v === "start" ? "left" : v === "end" ? "right" : v);
+}
+
+/* 直通行的白名单净化：未知标签连内容一起转义成可见文本，脚本永远不会被当标签执行 */
+function cleanMdAttrs(el){
+  Array.from(el.attributes).forEach(function(attr){
+    const name = attr.name.toLowerCase();
+    const val = String(attr.value || "").trim();
+    if (name === "style"){
+      const s = onlyTextAlign(val);
+      if (s) el.setAttribute("style", s); else el.removeAttribute("style");
+      return;
+    }
+    if (name === "href" && el.tagName === "A"){
+      if (/^https?:\/\//i.test(val)){ el.setAttribute("href", val); el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener"); }
+      else el.removeAttribute("href");
+      return;
+    }
+    if (name === "src" && el.tagName === "IMG"){
+      if (/^https?:\/\//i.test(val) || /^data:image\/(png|jpe?g|gif|webp|svg\+xml)[;,]/i.test(val)) el.setAttribute("src", val);
+      else el.removeAttribute("src");
+      return;
+    }
+    if ((name === "colspan" || name === "rowspan") && (el.tagName === "TD" || el.tagName === "TH")){
+      const n = parseInt(val, 10);
+      if (n >= 1 && n <= 10) el.setAttribute(name, String(n)); else el.removeAttribute(name);
+      return;
+    }
+    if (name === "target" || name === "rel"){
+      if (!/^https?:\/\//i.test(el.getAttribute("href") || "")) el.removeAttribute(attr.name);
+      return;
+    }
+    if (name === "alt" || name === "title") return;
+    el.removeAttribute(attr.name);
+  });
+}
+function cleanMdNodes(root){
+  Array.from(root.childNodes).forEach(function(node){
+    if (node.nodeType === 8){ node.remove(); return; }
+    if (node.nodeType !== 1) return;
+    if (!MD_HTML_TAGS.has(node.tagName)){
+      node.replaceWith(document.createTextNode(node.outerHTML));
+      return;
+    }
+    cleanMdAttrs(node);
+    if (!MD_VOID_TAGS.has(node.tagName)) cleanMdNodes(node);
+  });
+}
+function sanitizeHtmlLine(line){
+  const box = document.createElement("div");
+  box.innerHTML = String(line || ""); /* 离屏解析：未插入文档，脚本不会执行 */
+  cleanMdNodes(box);
+  return box.innerHTML;
+}
+/* 行内片段单标签净化：白名单外的一律 escapeHtml 成可见文本；属性只放行 a[href]（限 http(s)）。
+   注意不能拿 innerHTML 反序列化开标签 —— 浏览器会把 <u> 补成 <u></u>，还原后变成空标签加孤立闭标签 */
+function sanitizeInlineTag(tag){
+  const s = String(tag || "");
+  const m = /^<\s*\/?\s*([A-Za-z][A-Za-z0-9]*)/.exec(s);
+  if (!m) return escapeHtml(s);
+  const name = m[1].toUpperCase();
+  if (!MD_INLINE_TAGS.has(name)) return escapeHtml(s);
+  const lower = m[1].toLowerCase();
+  if (/^<\s*\//.test(s)) return "</" + lower + ">";
+  const attrs = [];
+  let href = "";
+  const attrRe = /([A-Za-z_:][-A-Za-z0-9_:.]*)\s*=\s*("[^"]*"|'[^']*'|[^\s"'>]+)/g;
+  let a;
+  while ((a = attrRe.exec(s))){
+    const key = a[1].toLowerCase();
+    const val = a[2].replace(/^["']|["']$/g, "");
+    if (key === "href" && name === "A" && /^https?:\/\//i.test(val)){ href = val; attrs.push('href="' + escapeHtml(val) + '"'); }
+  }
+  if (name === "A" && href) attrs.push('target="_blank"', 'rel="noopener"');
+  return "<" + lower + (attrs.length ? " " + attrs.join(" ") : "") + ">";
+}
+/* 段落行解析：先把行内 HTML 片段摘成占位符 → 其余走 inlineMd → 还原片段。
+   这样「带 *斜体* 与 <u>下划线</u>，以及 **加粗**」可以混排，不必整段退化成标签汤；
+   <script>、<img onclick> 这些不在白名单里，会被当文本显示，不会执行。 */
+function mdToHtmlInline(line){
+  const saved = [];
+  const s = String(line == null ? "" : line).replace(MD_INLINE_TAG_RE, function(tag){
+    saved.push(tag);
+    return "\u0002" + (saved.length - 1) + "\u0002";
+  });
+  return inlineMd(s).replace(/\u0002(\d+)\u0002/g, function(m, i){ return sanitizeInlineTag(saved[Number(i)]); });
+}
+
+/* 文本节点 → MD 字面量：\ * ` ~ 会与语法冲突，加反斜杠；[ 只在后面跟 ]( 时转义（避免 \[ 满地跑） */
+function mdTextEscape(t){
+  return String(t == null ? "" : t)
+    .replace(/\\/g, "\\\\")
+    .replace(/\*/g, "\\*")
+    .replace(/`/g, "\\`")
+    .replace(/~~/g, "\\~\\~")
+    .replace(/\[(?=[^\]]*\]\()/g, "\\[");
+}
+/* 行内：能转成 MD 的转 MD（加粗/斜体/删除线/代码/链接），转不动的只把**那一段**包成 HTML 片段。
+   以前只要遇到一个 <u> 就把整段 outerHTML 抛出去，结果是「点一下斜体，整段变标签汤」，
+   连本来能转的加粗和链接也一起陪葬；现在 raw 只表示「这段里有行内 HTML」，不再导致整段直通。 */
+function inlineToMd(node){
+  let raw = false;
+  const parts = [];
+  Array.from(node.childNodes).forEach(function(n){
+    if (n.nodeType === 3){ parts.push(mdTextEscape(n.nodeValue || "")); return; }
+    if (n.nodeType !== 1) return;
+    const tag = n.tagName;
+    if (tag === "BR"){ parts.push("\n"); return; }
+    if (tag === "STRONG" || tag === "B"){
+      const inner = inlineToMd(n);
+      if (!inner.text.trim()){ parts.push(inner.text); return; }
+      if (inner.raw) raw = true;
+      parts.push("**" + inner.text + "**");
+      return;
+    }
+    if (tag === "EM" || tag === "I"){
+      const inner = inlineToMd(n);
+      if (!inner.text.trim()){ parts.push(inner.text); return; }
+      if (inner.raw) raw = true;
+      parts.push("*" + inner.text + "*");
+      return;
+    }
+    if (tag === "S" || tag === "DEL" || tag === "STRIKE"){
+      const inner = inlineToMd(n);
+      if (!inner.text.trim()){ parts.push(inner.text); return; }
+      if (inner.raw) raw = true;
+      parts.push("~~" + inner.text + "~~");
+      return;
+    }
+    if (tag === "CODE"){
+      const inner = inlineToMd(n);
+      parts.push("`" + inner.text + "`");
+      if (inner.raw) raw = true;
+      return;
+    }
+    if (tag === "A"){
+      const href = (n.getAttribute("href") || "").trim();
+      const inner = inlineToMd(n);
+      if (!/^https?:\/\//i.test(href) || !inner.text.trim()){ raw = true; parts.push(inner.text); return; }
+      parts.push("[" + inner.text + "](" + href + ")");
+      if (inner.raw) raw = true;
+      return;
+    }
+    if (tag === "U"){
+      /* Markdown 没有下划线，只把这一段包成 <u>，与前后 MD 语法混排 */
+      const inner = inlineToMd(n);
+      if (!inner.text.trim()){ parts.push(inner.text); return; }
+      parts.push("<u>" + inner.text + "</u>");
+      raw = true;
+      return;
+    }
+    if (tag === "IMG"){
+      parts.push(n.outerHTML.replace(/\s*\n\s*/g, " "));
+      raw = true;
+      return;
+    }
+    /* span / font / 其它：只保留文字，样式丢了也不至于毁掉整段 */
+    parts.push(inlineToMd(n).text);
+    if (n.attributes && n.attributes.length) raw = true;
+  });
+  return { text: parts.join(""), raw: raw };
+}
+function rawBlock(node){
+  return { md: node.outerHTML.replace(/\s*\n\s*/g, " "), raw: true };
+}
+/* 段落里换行后的某一行若长得像 MD 语法，会被 mdToHtml 误解析，整块改直通 */
+function mdLineUnsafe(text){
+  return String(text).split("\n").some(function(line){ return MD_LINE_PREFIX_RE.test(line.trim()); });
+}
+function tableToMd(table){
+  if (table.querySelector("caption,[colspan],[rowspan]")) return null;
+  const rows = Array.from(table.querySelectorAll("tr")).filter(function(tr){ return tr.children.length > 0; });
+  if (!rows.length) return null;
+  const headCells = Array.from(rows[0].children);
+  if (!headCells.length) return null;
+  /* 表头必须是 th，否则转回来会凭空多一行表头 */
+  if (!headCells.every(function(c){ return c.tagName === "TH"; })) return null;
+  const cols = headCells.length;
+  const grid = rows.map(function(tr){ return Array.from(tr.children); });
+  if (grid.some(function(r){
+    return r.length !== cols || r.some(function(c){ return c.tagName !== "TD" && c.tagName !== "TH"; });
+  })) return null;
+  const aligns = [];
+  for (let i = 0; i < cols; i++){
+    const uniq = Array.from(new Set(grid.map(function(r){ return alignOf(r[i]) || "left"; })));
+    if (uniq.length > 1) return null; /* 同列对齐冲突：GFM 每列只能一个对齐符，整表直通 */
+    aligns.push(uniq[0]);
+  }
+  const lines = [];
+  for (let r = 0; r < grid.length; r++){
+    const cells = [];
+    for (let c = 0; c < cols; c++){
+      const inl = inlineToMd(grid[r][c]);
+      if (inl.text.indexOf("\n") >= 0) return null;
+      const t = inl.text.trim();
+      cells.push(t.replace(/\|/g, "\\|"));   /* 单元格里的竖线转义，否则转回来会多切一列 */
+    }
+    lines.push("| " + cells.join(" | ") + " |");
+  }
+  const divider = "| " + aligns.map(function(a){ return a === "center" ? ":---:" : a === "right" ? "---:" : "---"; }).join(" | ") + " |";
+  return [lines[0], divider].concat(lines.slice(1)).join("\n");
+}
+function blockToMd(node){
+  const tag = node.tagName;
+  /* 纯图片段（单张图、无文字、无对齐）→ 标准 ![](url)，图片进 MD 体系而不是退化成 HTML 直通。
+     带对齐的图片（居中/右对齐）MD 表达不了，交给下面的整块直通 */
+  if (tag === "IMG" || ((tag === "P" || tag === "DIV") && !alignOf(node))){
+    const kids = tag === "IMG" ? [node] : Array.from(node.childNodes).filter(function(n){
+      return n.nodeType === 1 || (n.nodeType === 3 && (n.nodeValue || "").trim());
+    });
+    if (kids.length === 1 && kids[0].tagName === "IMG"){
+      const img = kids[0];
+      const src = (img.getAttribute("src") || "").trim();
+      if (isSafeImgSrc(src)){
+        const alt = String(img.getAttribute("alt") || "").replace(/[\[\]]/g, "").trim();
+        return { md: "![" + alt + "](" + src + ")", raw: false };
+      }
+    }
+  }
+  if (tag === "H1" || tag === "H2" || tag === "H3"){
+    if (alignOf(node)) return rawBlock(node);
+    const inl = inlineToMd(node);
+    const text = inl.text.trim();
+    if (!text || mdLineUnsafe(text)) return rawBlock(node);
+    return { md: "#".repeat(Number(tag.charAt(1))) + " " + text, raw: inl.raw };
+  }
+  if (tag === "H4" || tag === "H5" || tag === "H6") return rawBlock(node); /* mdToHtml 会把 #### 压成 h3 */
+  if (tag === "UL" || tag === "OL"){
+    if (alignOf(node) || node.querySelector("ul,ol") || node.querySelector(MD_BLOCK_IN_BLOCK)) return rawBlock(node);
+    const items = Array.from(node.children).filter(function(c){ return c.tagName === "LI"; });
+    if (!items.length) return rawBlock(node);
+    const lines = [];
+    let raw = false;
+    for (let i = 0; i < items.length; i++){
+      const inl = inlineToMd(items[i]);
+      if (inl.raw) raw = true;
+      const t = inl.text.replace(/\n+/g, " ").trim();
+      if (!t || mdLineUnsafe(t)) return rawBlock(node);
+      lines.push((tag === "UL" ? "- " : (i + 1) + ". ") + t);
+    }
+    return { md: lines.join("\n"), raw: raw };
+  }
+  if (tag === "BLOCKQUOTE"){
+    if (node.querySelector(MD_BLOCK_IN_BLOCK)) return rawBlock(node);
+    const inl = inlineToMd(node);
+    const text = inl.text.trim();
+    /* 多行引用会被 mdToHtml 拆成多个 blockquote，只能直通 */
+    if (!text || text.indexOf("\n") >= 0 || mdLineUnsafe(text)) return rawBlock(node);
+    return { md: "> " + text, raw: inl.raw };
+  }
+  if (tag === "TABLE"){
+    const md = tableToMd(node);
+    return md == null ? rawBlock(node) : { md: md };
+  }
+  if (tag === "HR" || tag === "PRE") return rawBlock(node);
+  /* p / div / 其它：含块级子节点或带块级对齐的整块直通；纯行内的转成一段 MD（行内 HTML 片段可与语法混排） */
+  if (node.querySelector(MD_BLOCK_IN_BLOCK)) return rawBlock(node);
+  if (alignOf(node)) return rawBlock(node);
+  const inl = inlineToMd(node);
+  const text = inl.text.trim();
+  if (!text) return null; /* 空段直接丢掉，不往 MD 里塞 <p></p> */
+  if (mdLineUnsafe(text)) return rawBlock(node);
+  return { md: text, raw: inl.raw };
+}
+function htmlToMd(html){
+  const box = document.createElement("div");
+  box.innerHTML = String(html || "");
+  const blocks = [];
+  let rawCount = 0;
+  Array.from(box.childNodes).forEach(function(node){
+    let res = null;
+    if (node.nodeType === 3){
+      /* 无段落包裹的裸文本（粘贴残留）：行首像 MD 语法的整行直通，其余按字面量转义 */
+      const t = String(node.nodeValue || "").trim();
+      if (!t) return;
+      res = mdLineUnsafe(t) ? { md: "<p>" + escapeHtml(t) + "</p>", raw: true } : { md: mdTextEscape(t) };
+    } else if (node.nodeType === 1){
+      res = blockToMd(node);
+    }
+    if (!res) return;
+    if (res.raw) rawCount++;
+    blocks.push(res.md);
+  });
+  return { md: blocks.join("\n\n"), rawCount: rawCount };
+}
+
+/* 当前正文的 Markdown：MD 模式直接取源码框原文，富文本模式由 DOM 反推。
+   这是全链路唯一的「正文真相」取值口 —— 草稿、发布、切 tab 都走这里，
+   保证最终落库的一定是 MD，而不是「编辑时的临时视图」 */
+function currentMd(){
+  /* MD 是唯一编辑态，源码框就是真相源；htmlToMd 只留给存量数据与旧草稿反推 */
+  return String($("#mdSource").value || "");
+}
+/* 渲染缓存：MD → HTML。发布、写草稿、详情页都复用同一份解析，保证三处所见一致 */
+function mdToHtmlCached(md){
+  return mdToHtml(String(md || ""));
+}
+
+/* === 2.5 MD 编辑器：左源码 / 右实时预览，工具条只做「插入标记」 === */
+function renderMdPreview(){
+  const box = $("#mdPreviewBody");
+  if (!box) return;
+  box.innerHTML = mdToHtml($("#mdSource").value);
+  resolveImgSrc(box); /* Demo：把假 CDN 短链换成刚上传的本地真图 */
+  updateMdStatus();
+}
+/* 源码 → 预览按百分比单向同步（反向不做：两侧高度非线性，只会抖） */
+function syncMdScroll(){
+  const src = $("#mdSource"), prev = $("#mdPreview");
+  if (!src || !prev) return;
+  const range = src.scrollHeight - src.clientHeight;
+  const ratio = range > 0 ? src.scrollTop / range : 0;
+  prev.scrollTop = ratio * Math.max(0, prev.scrollHeight - prev.clientHeight);
+}
+function applyMdView(view){
+  const next = view === "preview" ? "preview" : "split";
+  state.md.view = next;
+  const box = $("#mdSplit");
+  if (!box) return;
+  box.classList.toggle("is-preview-only", next === "preview");
+  $("#btnMdSplit").classList.toggle("is-on", next === "split");
+  $("#btnMdPreview").classList.toggle("is-on", next === "preview");
+}
+/* 切「仅预览 / 分栏」时保住滚动位置和光标：写了半篇切过去，不能回到开头重新找 */
+function setMdView(view){
+  const next = view === "preview" ? "preview" : "split";
+  /* 窄窗只放得下一栏：媒体查询已经把预览藏起来了，这里明确拒绝「分栏」而不是给个假按钮 */
+  if (next === "split" && state.md.narrow){ toast("窗口较窄，只支持单栏；可点「仅预览」看效果", "warn"); return; }
+  if (next === state.md.view) return;
+  const src = $("#mdSource");
+  const saved = {
+    src: src.scrollTop,
+    prev: $("#mdPreview").scrollTop,
+    selStart: src.selectionStart,
+    selEnd: src.selectionEnd
+  };
+  applyMdView(next);
+  requestAnimationFrame(function(){
+    if (next === "preview"){
+      $("#mdPreview").scrollTop = saved.prev;
+      return;
+    }
+    src.focus();
+    src.scrollTop = saved.src;
+    try { src.setSelectionRange(saved.selStart, saved.selEnd); } catch(e){}
+  });
+}
+/* 视口变窄时把「分栏」置灰：右侧历史栏常驻，分栏在 1200 以下每栏只剩 ~300，读不了 */
+function syncMdViewport(){
+  const narrow = typeof window.matchMedia === "function" && window.matchMedia("(max-width:1200px)").matches;
+  state.md.narrow = narrow;
+  const btn = $("#btnMdSplit");
+  if (btn){
+    btn.disabled = narrow;
+    btn.title = narrow ? "窗口较窄，只支持单栏" : "左边写、右边看";
+  }
+}
+/* 工具条插入：优先 execCommand("insertText")，浏览器原生撤销会把一次插入当一步；
+   jsdom / 不支持的环境退回 setRangeText，行为一致只是撤销粒度不同 */
+function insertMdText(text){
+  const ta = $("#mdSource");
+  if (!ta) return -1;
+  const v = ta.value;
+  const s = ta.selectionStart == null ? v.length : ta.selectionStart;
+  const e = ta.selectionEnd == null ? s : ta.selectionEnd;
+  ta.focus();
+  let done = false;
+  if (typeof document.execCommand === "function"){
+    try { done = document.execCommand("insertText", false, text); } catch(err){ done = false; }
+  }
+  if (!done && typeof ta.setRangeText === "function"){
+    ta.setRangeText(text, s, e, "end");
+    done = true;
+  }
+  if (!done){
+    ta.value = v.slice(0, s) + text + v.slice(e);
+    try { ta.setSelectionRange(s + text.length, s + text.length); } catch(err){}
+  }
+  renderMdPreview();
+  return s;
+}
+/* 有选区 → 包住选区并把光标落到标记之后；无选区 → 插入占位文字并选中它，直接接着打字就替换掉 */
+function wrapSelection(open, close, placeholder){
+  const ta = $("#mdSource");
+  if (!ta) return;
+  const v = ta.value;
+  const s = ta.selectionStart == null ? v.length : ta.selectionStart;
+  const e = ta.selectionEnd == null ? s : ta.selectionEnd;
+  const picked = v.slice(s, e);
+  const body = picked || placeholder || "";
+  insertMdText(open + body + close);
+  try {
+    if (picked) ta.setSelectionRange(s + open.length + body.length + close.length, s + open.length + body.length + close.length);
+    else ta.setSelectionRange(s + open.length, s + open.length + body.length);
+  } catch(err){}
+}
+/* 独占一段的块（表格 / 图片）：前后各留一个空行，避免粘在上一段末尾被当成行内内容 */
+function insertMdBlock(text){
+  const ta = $("#mdSource");
+  if (!ta) return;
+  const v = ta.value;
+  const s = ta.selectionStart == null ? v.length : ta.selectionStart;
+  const e = ta.selectionEnd == null ? s : ta.selectionEnd;
+  const before = v.slice(0, s), after = v.slice(e);
+  const prefix = before && !/\n\n$/.test(before) ? (/\n$/.test(before) ? "\n" : "\n\n") : "";
+  const suffix = after && !/^\n/.test(after) ? "\n\n" : "\n";
+  insertMdText(prefix + text + suffix);
+  const pos = s + prefix.length + text.length;
+  try { ta.setSelectionRange(pos, pos); } catch(err){}
+}
+/* 工具条右侧状态：还有几张图在上传 / 失败，发布前要清掉 */
+function updateMdStatus(){
+  const el = $("#mdStatus");
+  if (!el) return;
+  const md = String($("#mdSource").value || "");
+  const pending = (md.match(/pending:\/\//g) || []).length;
+  const failed = (md.match(/failed:\/\//g) || []).length;
+  const parts = [];
+  if (pending) parts.push(pending + " 张图片上传中");
+  if (failed) parts.push(failed + " 张上传失败");
+  el.textContent = parts.join(" · ");
+  el.classList.toggle("is-warn", failed > 0);
+}
+
 function looksLikeMarkdown(s){
   if (/(^|\n)\s*#{1,6}\s/.test(s) || /(^|\n)\s*[-*+]\s/.test(s) || /\*\*[^*]+\*\*/.test(s) || /\[[^\]]+\]\([^)]+\)/.test(s) || /(^|\n)\s*>\s/.test(s)) return true;
   const lines = String(s || "").replace(/\r/g,"").split("\n");
@@ -426,6 +955,13 @@ function classifyImageSrc(src){
   if (/^https?:\/\//i.test(s)) return "remote";
   return "local";
 }
+/* 图片地址白名单：http(s) 与常见图片格式的 data URI。javascript: / file: / blob: 一律不认 */
+function isSafeImgSrc(src){
+  const s = String(src == null ? "" : src).trim();
+  if (!s) return false;
+  if (/^https?:\/\//i.test(s)) return true;
+  return /^data:image\/(png|jpe?g|gif|webp|svg\+xml)[;,]/i.test(s);
+}
 function plainText(html){
   const d = document.createElement("div");
   d.innerHTML = html || "";
@@ -436,26 +972,8 @@ function matchesFilter(r, f){
   if (f.target && r.target !== f.target) return false;
   return true;
 }
-function exec(cmd, val){
-  if (typeof document.execCommand === "function") return document.execCommand(cmd, false, val);
-  return false;
-}
-
-/* === 2.6 对齐：左 / 中 / 右（上下文感知） ===
-   作用对象按光标位置决定：普通块 → 整段；表格单元格 → 只改该格；图片独占一行 → 图片整体。
-   不用 execCommand("justify*")，因为它会包 div、跨浏览器行为不一致，还会破坏快照结构。 */
-const ALIGN_SELECTOR = "p,h1,h2,h3,h4,h5,h6,blockquote,td,th,li,div";
-
-function isInBody(node){
-  const body = $("#fBody");
-  if (!node || !body) return false;
-  const el = node.nodeType === 1 ? node : node.parentElement;
-  return !!el && body.contains(el);
-}
-/* 正文顶层规整
-   Chrome 在空的 contenteditable 里直接打字时，第一段是裸文本节点直接挂在正文根节点下，
-   没有 <p> 包裹。这时 any 块级操作（对齐、段落样式）都找不到目标，看起来就是「点了没反应」。
-   这里把顶层连续的行内内容包进 <p>；只搬动节点、不重建文本节点，所以原选区仍然有效。 */
+/* === 2.6 发布前的正文规整：MD → HTML 落到离屏容器后，把段落与图片段落摆正 ===
+   只在发布链路跑，编辑时用户面对的是纯 Markdown 源码，没有块级选区这回事。 */
 const BLOCK_TAGS = /^(P|DIV|H[1-6]|UL|OL|LI|TABLE|BLOCKQUOTE|PRE|HR)$/;
 function normalizeTopLevelBlocks(){
   const body = $("#fBody");
@@ -488,169 +1006,6 @@ function normalizeTopLevelBlocks(){
   flush();
   return changed;
 }
-/* 向上找可对齐的块；遇到 table 或直接顶到 #fBody 就返回 null（不把整篇正文带跑偏） */
-function closestAlignable(node){
-  const body = $("#fBody");
-  let el = node && (node.nodeType === 1 ? node : node.parentElement);
-  while (el && el !== body){
-    if (el.tagName === "TABLE") return null;
-    if (el.matches && el.matches(ALIGN_SELECTOR)) return el;
-    el = el.parentElement;
-  }
-  return null;
-}
-function alignTargets(){
-  const body = $("#fBody");
-  const sel = window.getSelection();
-  if (!sel || !sel.rangeCount) return [];
-  const range = sel.getRangeAt(0);
-  if (!isInBody(range.startContainer)) return [];
-  const out = [];
-  function add(el){ if (el && out.indexOf(el) < 0) out.push(el); }
-
-  if (range.collapsed){
-    const node = range.startContainer;
-    const el = node.nodeType === 1 ? node : node.parentElement;
-    /* 图片直接被插到正文根节点时没有段落可对齐，交给 applyAlign 补包一层 p */
-    if (el && el.tagName === "IMG" && el.parentElement === body) add(el);
-    else add(closestAlignable(node));
-    return out;
-  }
-
-  Array.from(body.children).forEach(function(child){
-    if (!range.intersectsNode(child)) return;
-    const wrappedTable = child.tagName !== "TABLE" && child.querySelector && child.querySelector("table");
-    if (child.tagName === "TABLE" || wrappedTable){
-      const table = child.tagName === "TABLE" ? child : wrappedTable;
-      const cells = Array.from(table.querySelectorAll("td,th"));
-      let hit = 0;
-      cells.forEach(function(c){ if (range.intersectsNode(c)){ add(c); hit++; } });
-      if (!hit) cells.forEach(add); /* 整张表被选中时，全格一起生效 */
-      return;
-    }
-    if (child.tagName === "UL" || child.tagName === "OL"){
-      Array.from(child.children).forEach(function(li){ if (range.intersectsNode(li)) add(li); });
-      return;
-    }
-    add(child);
-  });
-  return out;
-}
-function readAlign(el){
-  if (!el) return "left";
-  const inline = el.style && el.style.textAlign;
-  let v = inline;
-  if (!v && window.getComputedStyle) v = getComputedStyle(el).textAlign;
-  if (v === "center") return "center";
-  if (v === "right" || v === "end") return "right";
-  return "left";
-}
-function currentAlignContext(){
-  const sel = window.getSelection();
-  if (!sel || !sel.rangeCount) return null;
-  const range = sel.getRangeAt(0);
-  if (!isInBody(range.startContainer)) return null;
-  const node = range.startContainer;
-  const el = node.nodeType === 1 ? node : node.parentElement;
-  if (!el) return null;
-  if (el.closest && el.closest("li") && isInBody(el.closest("li"))) return { list:true };
-  const block = closestAlignable(node);
-  if (!block && !(el.tagName === "IMG" && el.parentElement === $("#fBody"))) return null;
-  return { list:false, align: block ? readAlign(block) : "left" };
-}
-/* 选区快照：记录「节点引用 + 偏移」。
-   注意不能只用 cloneRange()——搬动节点时浏览器会把 Range 折叠到父节点，
-   拿到就变成正文根节点上的一个空光标。这里搬完用原节点重建 Range。 */
-function snapshotSelection(){
-  const sel = window.getSelection();
-  if (!sel || !sel.rangeCount) return null;
-  const r = sel.getRangeAt(0);
-  return { sc:r.startContainer, so:r.startOffset, ec:r.endContainer, eo:r.endOffset };
-}
-function restoreSelection(snap){
-  if (!snap || !snap.sc || !snap.ec || !snap.sc.isConnected || !snap.ec.isConnected) return false;
-  if (!isInBody(snap.sc) || !isInBody(snap.ec)) return false;
-  try{
-    const r = document.createRange();
-    r.setStart(snap.sc, snap.so);
-    r.setEnd(snap.ec, snap.eo);
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(r);
-    return true;
-  } catch(err){ return false; }
-}
-function applyAlign(dir){
-  const body = $("#fBody");
-  const snap = snapshotSelection();
-  if (!snap || !isInBody(snap.sc)){
-    toast("请先把光标放到正文里，或选中要排版的段落", "warn");
-    return;
-  }
-  const ctx = currentAlignContext();
-  if (ctx && ctx.list){
-    toast("列表内不支持对齐，项目符号会与文字错位", "warn");
-    return;
-  }
-  let focusEl = null;
-  let blockedByList = false;
-  flushTyping();
-  withHistory(function(){
-    /* 关键：先把裸文本节点包成段落，否则第一段永远无法对齐 */
-    if (normalizeTopLevelBlocks()){
-      restoreSelection(snap);
-    }
-    const targets = alignTargets();
-    if (targets.some(function(el){ return el.tagName === "LI"; })){ blockedByList = true; return; }
-    targets.forEach(function(el){
-      let target = el;
-      if (el.tagName === "IMG" && el.parentElement === body){
-        target = document.createElement("p");
-        body.insertBefore(target, el);
-        target.appendChild(el);
-      }
-      if (dir === "left"){
-        target.style.removeProperty("text-align");
-        target.removeAttribute("align");
-        if (!target.getAttribute("style")) target.removeAttribute("style");
-      } else {
-        target.style.textAlign = dir;
-      }
-      if (!focusEl) focusEl = target;
-    });
-  });
-  if (blockedByList){
-    toast("列表内不支持对齐，项目符号会与文字错位", "warn");
-    return;
-  }
-  body.focus();
-  /* focus() 在部分环境会把光标重置到根节点，这里把原选区放回去，连续点对齐才不会失效 */
-  if (!restoreSelection(snap) && focusEl){
-    const r = document.createRange();
-    r.selectNodeContents(focusEl);
-    r.collapse(false);
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(r);
-  }
-  syncAlignButtons();
-}
-function syncAlignButtons(){
-  const ctx = currentAlignContext();
-  const inList = !!(ctx && ctx.list);
-  Array.from(document.querySelectorAll(".toolbar button[data-align]")).forEach(function(b){
-    b.classList.toggle("is-off", inList);
-    b.classList.toggle("is-on", !inList && !!ctx && ctx.align === b.dataset.align);
-  });
-}
-let alignRaf = 0;
-function syncAlignOnSelection(){
-  if (dragState.active) return;
-  if (typeof requestAnimationFrame !== "function"){ syncAlignButtons(); return; }
-  if (alignRaf) return;
-  alignRaf = requestAnimationFrame(function(){ alignRaf = 0; syncAlignButtons(); });
-}
-
 /* === 2.7 图片独占一段 ===
    图片必须独占一段，不与正文同行。
    做法：插入方式不变（仍是裸 <img>），插入后把所在段落按图片位置拆成
@@ -751,307 +1106,27 @@ function pruneTrailingEmptyBlock(){
   last.remove();
   return true;
 }
-/* 插图后光标落到图段的下一段段首；没有下一段就补一个空段承接 */
-function placeCaretAfterImage(img){
-  if (!img || !img.isConnected) return;
-  const body = $("#fBody");
-  const block = img.closest("p,div,h1,h2,h3,h4,h5,h6,blockquote") || img.parentElement;
-  if (!block || !block.parentNode) return;
-  let next = block.nextElementSibling;
-  if (!next || !/^(P|DIV|H[1-6]|BLOCKQUOTE)$/.test(next.tagName)){
-    next = document.createElement("p");
-    next.appendChild(document.createElement("br"));
-    block.parentNode.insertBefore(next, block.nextSibling);
-  }
-  body.focus();
-  const sel = window.getSelection();
-  if (!sel) return;
-  const r = document.createRange();
-  r.setStart(next, 0);
-  r.collapse(true);
-  sel.removeAllRanges();
-  sel.addRange(r);
-}
-
 /* === 3. 状态 === */
 const state = {
   list: [],
   target: "official",
-  savedRange: null,
-  undoStack: [],
-  redoStack: [],
-  typingTimer: null,
-  typingBase: undefined,
   /* 年 / 月 / 日折叠状态：按类目分别记，key 为「2026」/「2026-12」/「2026-12-02」；没记过的走默认规则 */
   histOpen: { official: {}, release: {} },
-  /* 每个 tab 一套独立草稿：标题 / 正文 / 撤销栈，切 tab 不互相覆盖 */
+  /* 每个 tab 一套独立草稿：标题 / 正文 Markdown（真相）/ 渲染缓存，切 tab 不互相覆盖。
+     bodyMd 是唯一真相源，bodyHtml 只是它的渲染结果，供历史侧栏与详情兜底取用 */
   drafts: {
-    official: { title: "", bodyHtml: "", undo: [], redo: [] },
-    release: { title: "", bodyHtml: "", undo: [], redo: [] }
-  }
+    official: { title: "", bodyMd: "", bodyHtml: "" },
+    release: { title: "", bodyMd: "", bodyHtml: "" }
+  },
+  /* 编辑器：MD 是唯一编辑态，只关心「分栏 / 仅预览」和窄窗降级 */
+  md: { view: "split", narrow: false },
+  /* 详情弹窗：当前在看哪条、是否切到了 Markdown 源文 */
+  viewId: null,
+  viewMd: false
 };
-state.undoStack = state.drafts.official.undo;
-state.redoStack = state.drafts.official.redo;
 let seq = 0;
 let toastTimer = null;
-const HISTORY_LIMIT = 50;
-const HANDLE_W = 22;      /* 手柄宽度 */
-const HANDLE_OFFSET = 24; /* 手柄右边缘与表格左边缘的间距 */
-const DRAG_THRESHOLD = 3;
-let dragState = { active:false, table:null, index:-1, targetIndex:null, startX:0, startY:0, lastX:0, lastY:0, scrollTimer:null, direction:null };
-const handleMap = new Map(); /* 顶层块元素 → 常驻手柄元素 */
-let handleSyncRaf = 0;
-
-/* === 3.5 撤销 / 重做：正文 innerHTML 快照栈 === */
-function syncHistoryButtons(){
-  $("#btnUndo").disabled = state.undoStack.length === 0;
-  $("#btnRedo").disabled = state.redoStack.length === 0;
-}
-function pushUndo(html){
-  if (html === state.undoStack[state.undoStack.length - 1]) return;
-  state.undoStack.push(html);
-  if (state.undoStack.length > HISTORY_LIMIT) state.undoStack.shift();
-  state.redoStack.length = 0;
-  syncHistoryButtons();
-}
-/* 会改动正文的操作统一走这里：改动前快照入栈 */
-function withHistory(fn){
-  const before = $("#fBody").innerHTML;
-  fn();
-  if (before !== $("#fBody").innerHTML) pushUndo(before);
-  syncTargetUI();
-}
-/* 手工输入：一次连续输入合并为一次撤销单位 */
-function flushTyping(){
-  if (!state.typingTimer) return;
-  clearTimeout(state.typingTimer);
-  state.typingTimer = null;
-  const base = state.typingBase;
-  state.typingBase = undefined;
-  if (base !== undefined && base !== $("#fBody").innerHTML) pushUndo(base);
-}
-function applySnapshot(html){
-  resetDrag();
-  $("#fBody").innerHTML = html;
-  state.savedRange = null;
-  syncHistoryButtons();
-  syncAlignButtons();
-  syncTargetUI();
-}
-function doUndo(){
-  flushTyping();
-  if (!state.undoStack.length){ toast("没有可撤销的操作", "warn"); return; }
-  const cur = $("#fBody").innerHTML;
-  const prev = state.undoStack.pop();
-  state.redoStack.push(cur);
-  applySnapshot(prev);
-  toast("已撤销上一步", "success");
-}
-function doRedo(){
-  flushTyping();
-  if (!state.redoStack.length){ toast("没有可重做的操作", "warn"); return; }
-  const cur = $("#fBody").innerHTML;
-  const next = state.redoStack.pop();
-  state.undoStack.push(cur);
-  applySnapshot(next);
-  toast("已重做", "success");
-}
-function clearHistory(){
-  if (state.typingTimer){ clearTimeout(state.typingTimer); state.typingTimer = null; }
-  state.typingBase = undefined;
-  state.undoStack.length = 0;
-  state.redoStack.length = 0;
-  syncHistoryButtons();
-}
-
-/* === 3.6 表格整体块拖拽：移动「包含表格的顶层块」 === */
-/* 表格可能被包在 div/p 里（粘贴或某些导入方式会产生），
-   所以不能只认直接子级 table，否则手柄永远不出现。 */
-function topTableBlocks(){
-  return Array.from($("#fBody").children).filter(function(n){
-    return n.tagName === "TABLE" || !!n.querySelector("table");
-  });
-}
-/* 常驻手柄：每张表格左侧固定一个 ⋮⋮，随表格位置实时更新，不依赖 hover */
-function syncTableHandles(){
-  const box = $("#tableHandles");
-  if (!box) return;
-  const body = $("#fBody");
-  const bodyRect = body.getBoundingClientRect();
-  const blocks = topTableBlocks();
-  const keep = new Set(blocks);
-  handleMap.forEach(function(el, block){
-    if (!keep.has(block) || !document.body.contains(block)){ el.remove(); handleMap.delete(block); }
-  });
-  blocks.forEach(function(block){
-    let el = handleMap.get(block);
-    if (!el){
-      el = document.createElement("div");
-      el.className = "table-handle";
-      el.textContent = "⋮⋮";
-      el.title = "按住拖动表格";
-      el.addEventListener("mousedown", function(e){
-        e.preventDefault();
-        e.stopPropagation();
-        if (dragState.active) return;
-        startTableDrag(e, block);
-      });
-      box.appendChild(el);
-      handleMap.set(block, el);
-    }
-    const r = block.getBoundingClientRect();
-    /* 表格滚出编辑区可视范围时不显示，避免手柄浮在别的内容旁 */
-    const visible = r.height > 0 && r.bottom > bodyRect.top + 2 && r.top < bodyRect.bottom - 2;
-    if (!visible || dragState.active){ el.style.display = "none"; return; }
-    el.style.display = "flex";
-    el.style.left = Math.max(6, r.left - HANDLE_OFFSET) + "px";
-    el.style.top = Math.max(6, r.top + Math.max(0, (r.height - 28) / 2)) + "px";
-  });
-}
-function scheduleSyncHandles(){
-  if (handleSyncRaf) return;
-  handleSyncRaf = requestAnimationFrame(function(){ handleSyncRaf = 0; syncTableHandles(); });
-}
-/* 表格左边缘附近按下也能直接起拖（常驻手柄之外的第二入口） */
-function handleHitBlock(e){
-  const blocks = topTableBlocks();
-  for (let i = 0; i < blocks.length; i++){
-    const r = blocks[i].getBoundingClientRect();
-    if (e.clientY < r.top || e.clientY > r.bottom) continue;
-    if (e.clientX >= r.left - HANDLE_OFFSET - 12 && e.clientX <= r.left + 2) return blocks[i];
-  }
-  return null;
-}
-function computeDropIndex(y, blocks, sourceIndex){
-  if (!blocks.length) return 0;
-  const src = blocks[sourceIndex] ? blocks[sourceIndex].getBoundingClientRect() : null;
-  if (src && y >= src.top && y <= src.bottom) return null;
-  const below = src ? y > src.bottom : false;
-  for (let i = 0; i < blocks.length; i++){
-    const r = blocks[i].getBoundingClientRect();
-    if (y >= r.top && y <= r.bottom) return below ? i + 1 : i;
-  }
-  for (let i = 0; i < blocks.length; i++){
-    if (y < blocks[i].getBoundingClientRect().top) return i;
-  }
-  return blocks.length;
-}
-function updateDropTarget(x, y){
-  const body = $("#fBody");
-  const r = body.getBoundingClientRect();
-  /* 垂直方向留余量：拖到编辑区上下边缘之外一点也仍然算落点，避免“差几像素就取消” */
-  if (y < r.top - 48 || y > r.bottom + 48){
-    dragState.targetIndex = null;
-    hideDropIndicator();
-    return;
-  }
-  const blocks = Array.from(body.children);
-  const idx = computeDropIndex(y, blocks, dragState.index);
-  dragState.targetIndex = idx;
-  showDropIndicator(idx == null ? dragState.index + 1 : idx, blocks);
-}
-function autoScrollDuringDrag(){
-  if (!dragState.active) return;
-  const body = $("#fBody");
-  const r = body.getBoundingClientRect();
-  const EDGE = 36;
-  let delta = 0;
-  if (dragState.lastY < r.top + EDGE) delta = -12;
-  else if (dragState.lastY > r.bottom - EDGE) delta = 12;
-  if (!delta) return;
-  const before = body.scrollTop;
-  body.scrollTop = Math.max(0, Math.min(body.scrollHeight - body.clientHeight, before + delta));
-  if (body.scrollTop !== before) updateDropTarget(dragState.lastX, dragState.lastY);
-}
-function showDropIndicator(index, blocks){
-  const ind = $("#dropIndicator");
-  const area = $("#fBody").getBoundingClientRect();
-  let top = area.top + 8;
-  if (index < blocks.length) top = blocks[index].getBoundingClientRect().top;
-  else if (blocks.length) top = blocks[blocks.length - 1].getBoundingClientRect().bottom;
-  const left = blocks.length ? blocks[0].getBoundingClientRect().left : area.left + 26;
-  const right = area.right - 14;
-  ind.style.left = left + "px";
-  ind.style.top = (top - 1) + "px";
-  ind.style.width = Math.max(40, right - left) + "px";
-  /* 落在表格自身前后两个间隙 = 位置不变，用灰色虚线提示，避免用户误以为已经移动 */
-  ind.classList.toggle("is-same", index === dragState.index || index === dragState.index + 1);
-  ind.style.display = "block";
-}
-function hideDropIndicator(){
-  $("#dropIndicator").style.display = "none";
-}
-function clearDragVisuals(){
-  const body = $("#fBody");
-  body.classList.remove("is-dragging-active");
-  Array.from(body.children).forEach(function(n){
-    n.classList.remove("table-block-dragging");
-  });
-  hideDropIndicator();
-  $("#dragGhost").hidden = true;
-  syncTableHandles();
-}
-function resetDrag(){
-  clearDragVisuals();
-  if (dragState.scrollTimer){ clearInterval(dragState.scrollTimer); dragState.scrollTimer = null; }
-  document.removeEventListener("mousemove", onDragMove);
-  document.removeEventListener("mouseup", onDragUp);
-  document.removeEventListener("keydown", onDragKey, true);
-  dragState = { active:false, table:null, index:-1, targetIndex:null, startX:0, startY:0, lastX:0, lastY:0, scrollTimer:null, direction:null };
-  scheduleSyncHandles();
-}
-function moveTableTo(table, targetIndex){
-  const blocks = Array.from($("#fBody").children);
-  const ref = blocks[targetIndex] || null;
-  $("#fBody").insertBefore(table, ref);
-}
-function moveGhost(e){
-  const ghost = $("#dragGhost");
-  ghost.style.left = (e.clientX + 12) + "px";
-  ghost.style.top = (e.clientY + 12) + "px";
-}
-function startTableDrag(e, block){
-  e.preventDefault();
-  const blocks = Array.from($("#fBody").children);
-  dragState = { active:true, table:block, index:blocks.indexOf(block), targetIndex:null, startX:e.clientX, startY:e.clientY, lastX:e.clientX, lastY:e.clientY, scrollTimer:null, direction:null };
-  block.classList.add("table-block-dragging");
-  $("#fBody").classList.add("is-dragging-active");
-  syncTableHandles();
-  const ghost = $("#dragGhost");
-  ghost.hidden = false;
-  moveGhost(e);
-  document.addEventListener("mousemove", onDragMove);
-  document.addEventListener("mouseup", onDragUp);
-  document.addEventListener("keydown", onDragKey, true);
-  dragState.scrollTimer = setInterval(autoScrollDuringDrag, 16);
-}
-function onDragMove(e){
-  if (!dragState.active) return;
-  dragState.lastX = e.clientX;
-  dragState.lastY = e.clientY;
-  moveGhost(e);
-  if (Math.abs(e.clientX - dragState.startX) < DRAG_THRESHOLD && Math.abs(e.clientY - dragState.startY) < DRAG_THRESHOLD) return;
-  updateDropTarget(e.clientX, e.clientY);
-}
-function onDragUp(){
-  if (!dragState.active) return;
-  const table = dragState.table;
-  const index = dragState.index;
-  const targetIndex = dragState.targetIndex;
-  resetDrag();
-  if (targetIndex == null || targetIndex === index || targetIndex === index + 1) return;
-  flushTyping();
-  withHistory(function(){ moveTableTo(table, targetIndex); });
-  if (typeof table.scrollIntoView === "function") table.scrollIntoView({ block: "nearest" });
-  $("#fBody").focus();
-  state.savedRange = null;
-  toast("表格已移动", "success");
-  scheduleSyncHandles();
-}
-function onDragKey(e){
-  if (!dragState.active) return;
-  if (e.key === "Escape"){ e.preventDefault(); resetDrag(); }
-}
+let mdPreviewTimer = null;
 
 function demoRecords(){
   const t = function(s){ return new Date(s).getTime(); };
@@ -1414,35 +1489,21 @@ function toast(msg, type){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ el.hidden = true; }, 2600);
 }
-function saveRange(){
-  const s = window.getSelection();
-  if (s && s.rangeCount) state.savedRange = s.getRangeAt(0).cloneRange();
-}
-function restoreRange(){
-  if (!state.savedRange) return;
-  try { const s = window.getSelection(); s.removeAllRanges(); s.addRange(state.savedRange); } catch(e){}
-}
 /* === 5.0 发布目标 tab：两个类目各一套草稿 === */
-/* 只要正文里有图片 / 表格 / 分割线也算有内容，不能只看纯文本 */
-function bodyHasContent(html){
-  return !!(plainText(html) || /<(img|table|hr)[\s>/]/i.test(html || ""));
-}
 function isDirty(target){
   if (target === state.target){
-    const body = $("#fBody");
-    return $("#fTitle").value.trim() !== "" || body.textContent.trim() !== "" || !!body.querySelector("img,table,hr");
+    return $("#fTitle").value.trim() !== "" || String($("#mdSource").value || "").trim() !== "";
   }
   const d = state.drafts[target];
-  return !!d && ((d.title || "").trim() !== "" || bodyHasContent(d.bodyHtml));
+  return !!d && ((d.title || "").trim() !== "" || String(d.bodyMd || "").trim() !== "");
 }
-/* 当前编辑态写回当前 tab 的草稿槽（撤销栈按引用存，天然跟着 tab 走） */
+/* 当前编辑态写回当前 tab 的草稿槽：只存 Markdown 原文，bodyHtml 是顺手算好的渲染缓存 */
 function stashDraft(){
   const d = state.drafts[state.target];
   if (!d) return;
   d.title = $("#fTitle").value;
-  d.bodyHtml = $("#fBody").innerHTML;
-  d.undo = state.undoStack;
-  d.redo = state.redoStack;
+  d.bodyMd = currentMd();
+  d.bodyHtml = mdToHtmlCached(d.bodyMd);
 }
 function syncTargetUI(){
   const tabs = $("#targetTabs");
@@ -1459,93 +1520,289 @@ function syncTargetUI(){
 }
 function switchTarget(target){
   if (!state.drafts[target] || target === state.target) return;
-  flushTyping();
-  resetDrag();
   hidePanels();
   stashDraft();
   state.target = target;
   const d = state.drafts[target];
-  state.undoStack = d.undo;
-  state.redoStack = d.redo;
-  state.savedRange = null;
-  state.typingBase = undefined;
-  if (state.typingTimer){ clearTimeout(state.typingTimer); state.typingTimer = null; }
   $("#fTitle").value = d.title || "";
-  $("#fBody").innerHTML = d.bodyHtml || "";
+  /* 两个 tab 都是 MD，换 tab 就是换一份源码，预览跟着重渲染 */
+  $("#mdSource").value = d.bodyMd || "";
+  $("#mdSplit").classList.remove("is-error");
+  renderMdPreview();
+  $("#mdSource").scrollTop = 0;
+  $("#mdPreview").scrollTop = 0;
   $("#errTitle").textContent = "";
   $("#errBody").textContent = "";
   $("#wrapTitle").classList.remove("is-error");
   $("#wrapBody").classList.remove("is-error");
-  syncHistoryButtons();
-  syncAlignButtons();
-  scheduleSyncHandles();
   syncTargetUI();
+  /* 切进来就回到该类目的默认折叠态：官方公告只有一年 → 展开年、收起月；
+     版本更新跨五年 → 年份全收。只清目标类目，不动另一类。 */
+  state.histOpen[target] = {};
   renderHistory(); /* 侧栏只列当前这一类的历史，切 tab 就整块换掉 */
   const hd = $(".history");
   if (hd) hd.scrollTop = 0; /* 换类目后回到最新一条，不要停在上一类的滚动位置 */
 }
-function insertHtmlAtRange(html){
-  restoreRange();
-  const done = exec("insertHTML", html);
-  if (done){ state.savedRange = null; return; }
-  const area = $("#fBody");
-  const tmp = document.createElement("div");
-  tmp.innerHTML = html;
-  const range = state.savedRange;
-  if (range && area.contains(range.commonAncestorContainer)){
-    range.deleteContents();
-    const frag = document.createDocumentFragment();
-    while (tmp.firstChild) frag.appendChild(tmp.firstChild);
-    const last = frag.lastChild;
-    range.insertNode(frag);
-    if (last){ range.setStartAfter(last); range.collapse(true); }
+
+/* === 图片入库：假上传 + 状态机 ===
+   契约与真实服务一致：uploadImage(file) → { url, width, height }，返回 CDN 短链。
+   Demo 用定时器模拟进度、用文件名里的 fail 模拟失败；接真服务时只换这个函数体。 */
+const IMG_MAX_BYTES = 5 * 1024 * 1024;
+const IMG_MAX_EDGE = 4000;
+const IMG_LIMIT = 30;
+const IMG_TYPES = /^image\/(png|jpeg|gif|webp)$/i;
+const DEMO_CDN = "https://cdn.demo.local/announcement/";
+const DEMO_MEDIA = new Map();   /* 假 CDN 短链 → { blobUrl, w, h }，只在本会话内存里 */
+const UPLOADS = new Map();      /* 令牌序号 → { target, status, progress, file, error } */
+let uploadSeq = 0;
+let demoUploadLatency = 900;    /* 测试 / 截图可置 0 */
+
+function imageBaseName(name){
+  return String(name || "").replace(/\.[^.]+$/, "").replace(/[\[\]]/g, "").trim() || "图片";
+}
+function readImageSize(blobUrl){
+  return new Promise(function(resolve){
+    if (typeof Image !== "function") return resolve({ w: 0, h: 0 });
+    let done = false;
+    const finish = function(w, h){ if (done) return; done = true; resolve({ w: w || 0, h: h || 0 }); };
+    const img = new Image();
+    img.onload = function(){ finish(img.naturalWidth, img.naturalHeight); };
+    img.onerror = function(){ finish(0, 0); };
+    img.src = blobUrl;
+    /* jsdom / 不支持图片解码的环境不会触发 load/error，给个兜底，别让上传卡在 99% */
+    if (!NATIVE_BLOB) setTimeout(function(){ finish(0, 0); }, 60);
+  });
+}
+/* 部分环境（jsdom）没有 createObjectURL：退回占位图，链路照走 */
+const NATIVE_BLOB = typeof URL !== "undefined" && typeof URL.createObjectURL === "function";
+function makeBlobUrl(file){
+  return NATIVE_BLOB ? URL.createObjectURL(file) : IMG_PLACEHOLDER;
+}
+function revokeBlobUrl(url){
+  if (!NATIVE_BLOB || !url || /^https?:/i.test(url)) return;
+  try { URL.revokeObjectURL(url); } catch(err){}
+}
+function demoCdnUrl(){
+  return DEMO_CDN + "2026/12/" + Math.random().toString(36).slice(2, 10) + ".webp";
+}
+function uploadImage(file, onProgress, signal){
+  return new Promise(function(resolve, reject){
+    if (!file) return reject(new Error("没有选择文件"));
+    if (!IMG_TYPES.test(file.type || "")) return reject(new Error("只支持 png / jpeg / gif / webp"));
+    if (file.size > IMG_MAX_BYTES) return reject(new Error("图片不要超过 5MB"));
+    const blobUrl = makeBlobUrl(file);
+    const fail = function(msg){ revokeBlobUrl(blobUrl); reject(new Error(msg)); };
+    let pct = 0, timer = null;
+    if (demoUploadLatency > 0){
+      const step = Math.max(40, Math.round(demoUploadLatency / 12));
+      timer = setInterval(function(){
+        pct = Math.min(95, pct + 10 + Math.round(Math.random() * 8));
+        if (onProgress) onProgress(pct);
+      }, step);
+    }
+    const finish = function(){
+      if (timer){ clearInterval(timer); timer = null; }
+      if (signal && signal.aborted) return fail("已取消");
+      if (/fail/i.test(file.name || "")) return fail("上传失败（Demo：文件名含 fail）");
+      readImageSize(blobUrl).then(function(size){
+        if (size.w > IMG_MAX_EDGE || size.h > IMG_MAX_EDGE){ revokeBlobUrl(blobUrl); return reject(new Error("图片边长不要超过 4000px")); }
+        const url = demoCdnUrl();
+        DEMO_MEDIA.set(url, { blobUrl: blobUrl, w: size.w, h: size.h });
+        if (onProgress) onProgress(100);
+        resolve({ url: url, width: size.w, height: size.h, name: file.name });
+      });
+    };
+    if (demoUploadLatency > 0) setTimeout(finish, demoUploadLatency);
+    else finish();
+  });
+}
+function pendingToken(id){ return "pending://" + id; }
+function failedToken(id){ return "failed://" + id; }
+/* 按令牌精确替换（只改这一处，不动别处同名文本）。用 setRangeText 保住光标偏移 */
+function replaceToken(from, to){
+  const ta = $("#mdSource");
+  if (!ta) return false;
+  const at = ta.value.indexOf(from);
+  if (at < 0) return false;
+  const selS = ta.selectionStart, selE = ta.selectionEnd;
+  if (typeof ta.setRangeText === "function"){
+    ta.setRangeText(to, at, at + from.length, "preserve");
   } else {
-    area.insertAdjacentHTML("beforeend", html);
+    ta.value = ta.value.slice(0, at) + to + ta.value.slice(at + from.length);
   }
-  state.savedRange = null;
+  const delta = to.length - from.length;
+  const fix = function(p){ return p > at ? Math.max(at, p + delta) : p; };
+  try { ta.setSelectionRange(fix(selS), fix(selE)); } catch(err){}
+  return true;
+}
+function dropTokenLine(token){
+  const ta = $("#mdSource");
+  if (!ta) return false;
+  const esc = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp("^.*" + esc + ".*(\\n\\n|\\n|$)", "m");
+  if (!re.test(ta.value)) return false;
+  ta.value = ta.value.replace(re, "").replace(/\n{3,}/g, "\n\n").replace(/^\n+/, "");
+  return true;
+}
+/* 上传状态机：先落一个 pending 令牌占位 → 进度重渲染 → 成功换短链 / 失败换 failed 令牌 */
+function runUpload(id){
+  const rec = UPLOADS.get(id);
+  if (!rec) return;
+  rec.status = "pending";
+  rec.progress = 0;
+  if (state.target === rec.target) renderMdPreview();
+  uploadImage(rec.file, function(pct){
+    rec.progress = pct;
+    if (state.target === rec.target) renderMdPreview();
+  }).then(function(res){
+    rec.status = "done";
+    rec.url = res.url;
+    if (replaceToken(pendingToken(id), res.url)){
+      if (state.target === rec.target) renderMdPreview();
+      toast("图片已上传，正文里存的是 CDN 短链", "success");
+    }
+  }).catch(function(err){
+    rec.status = "failed";
+    rec.error = err && err.message ? err.message : "上传失败";
+    replaceToken(pendingToken(id), failedToken(id));
+    if (state.target === rec.target) renderMdPreview();
+    toast(rec.error, "warn");
+  });
+}
+function startUpload(file){
+  if (!file) return;
+  const md = String($("#mdSource").value || "");
+  const count = (md.match(/!\[[^\]]*\]\(/g) || []).length;
+  if (count >= IMG_LIMIT){ toast("单篇最多 " + IMG_LIMIT + " 张图片", "warn"); return; }
+  const id = ++uploadSeq;
+  UPLOADS.set(id, { target: state.target, status: "pending", progress: 0, file: file });
+  insertMdBlock("![" + imageBaseName(file.name) + "](" + pendingToken(id) + ")");
+  runUpload(id);
+}
+function retryUpload(id){
+  const rec = UPLOADS.get(id);
+  if (!rec){ toast("原始文件已不在，请重新选择图片", "warn"); return; }
+  replaceToken(failedToken(id), pendingToken(id));
+  UPLOADS.set(id, rec);
+  runUpload(id);
+}
+function removeUpload(id){
+  UPLOADS.delete(id);
+  if (!dropTokenLine(pendingToken(id))) dropTokenLine(failedToken(id));
+  renderMdPreview();
+  toast("已移除这张图片", "success");
+}
+/* Demo 专用：渲染后把假 CDN 短链换成刚上传文件的内存 URL；刷新后 Map 丢了就回落到占位图 */
+function resolveImgSrc(root){
+  if (!root || !root.querySelectorAll) return;
+  Array.from(root.querySelectorAll("img")).forEach(function(img){
+    const src = img.getAttribute("src") || "";
+    const media = DEMO_MEDIA.get(src);
+    if (media && media.blobUrl){ img.setAttribute("src", media.blobUrl); return; }
+    if (/^https?:\/\/cdn\.demo\.local\//i.test(src) && !img.getAttribute("data-demo-stale")){
+      img.setAttribute("data-demo-stale", "1");
+      img.setAttribute("src", IMG_PLACEHOLDER);
+    }
+  });
+}
+/* 拖图片进来：源码框接，拖的落点不重要，令牌插在光标处 */
+function bindImageDrop(el){
+  if (!el) return;
+  function hasFiles(dt){
+    if (!dt) return false;
+    if (dt.files && dt.files.length) return true;
+    return Array.prototype.indexOf.call(dt.types || [], "Files") >= 0;
+  }
+  el.addEventListener("dragover", function(e){
+    if (!hasFiles(e.dataTransfer)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+  });
+  el.addEventListener("drop", function(e){
+    if (!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
+    e.preventDefault();
+    startUpload(e.dataTransfer.files[0]);
+  });
 }
 function hidePanels(){
   $("#linkPanel").hidden = true;
   $("#imgPanel").hidden = true;
   $("#tablePanel").hidden = true;
-  $("#mdPanel").hidden = true;
 }
-/* 只清当前 tab 的草稿，不切分类：连发两条版本更新不会掉进官方公告 */
+/* 只清当前 tab 的草稿，不切分类：连发两条版本更新不会掉进官方公告。
+   发布后编辑器仍停在 MD，接着写下一条同样用 Markdown */
 function resetForm(){
-  resetDrag();
   hidePanels();
-  clearHistory();
-  state.savedRange = null;
   const d = state.drafts[state.target];
-  if (d){ d.title = ""; d.bodyHtml = ""; }
+  if (d){ d.title = ""; d.bodyMd = ""; d.bodyHtml = ""; }
   $("#fTitle").value = "";
+  $("#mdSource").value = "";
+  $("#mdPreviewBody").innerHTML = "";
   $("#fBody").innerHTML = "";
+  $("#mdSplit").classList.remove("is-error");
+  $("#mdSource").scrollTop = 0;
+  $("#mdPreview").scrollTop = 0;
   $("#errTitle").textContent = "";
   $("#errBody").textContent = "";
   $("#wrapTitle").classList.remove("is-error");
   $("#wrapBody").classList.remove("is-error");
-  syncAlignButtons();
+  updateMdStatus();
   syncTargetUI();
 }
 function commitSave(){
   const title = $("#fTitle").value.trim();
-  const bodyHtml = $("#fBody").innerHTML;
-  const bodyOk = plainText(bodyHtml).length > 0;
+  const md = String($("#mdSource").value || "");
+  $("#mdSplit").classList.remove("is-error");
   $("#errTitle").textContent = title ? "" : "标题不能为空";
-  $("#errBody").textContent = bodyOk ? "" : "正文不能为空";
   $("#wrapTitle").classList.toggle("is-error", !title);
-  $("#wrapBody").classList.toggle("is-error", !bodyOk);
+
+  /* 校验不过就停在编辑器里，源码一个字都不丢 */
+  const bodyOk = !!md.trim();
+  $("#mdSplit").classList.toggle("is-error", !bodyOk);
+  $("#errBody").textContent = bodyOk ? "" : "正文不能为空";
   if (!title || !bodyOk) return;
-  /* 落库前统一规整：补齐段落包裹、图片独立成段，保证详情页与编辑态一致 */
+
+  /* 图片校验：未完成的令牌、直贴的 base64、数量上限，都在这里拦 */
+  const pending = md.split("pending://").length - 1;
+  const failed = md.split("failed://").length - 1;
+  if (pending || failed){
+    const parts = [];
+    if (pending) parts.push(pending + " 张图片还在上传");
+    if (failed) parts.push(failed + " 张图片上传失败");
+    toast(parts.join("，") + "；请等上传完成或移除后再发布", "warn");
+    $("#mdSplit").classList.add("is-error");
+    return;
+  }
+  if (/\]\(\s*data:image\//i.test(md)){
+    toast("正文里有直接粘贴的 base64 图片，请用「图片」重新上传", "warn");
+    $("#mdSplit").classList.add("is-error");
+    return;
+  }
+  if ((md.match(/!\[[^\]]*\]\(/g) || []).length > IMG_LIMIT){
+    toast("单篇最多 " + IMG_LIMIT + " 张图片", "warn");
+    return;
+  }
+
+  /* 入库以 bodyMd 为准，bodyHtml 只是这次渲染的缓存（搜索 / 无 JS 场景用）。
+     渲染完再规整段落与图片独段，保证详情页与编辑器预览同形 */
+  $("#fBody").innerHTML = mdToHtmlCached(md);
   normalizeTopLevelBlocks();
   splitImageBlocks();
   pruneTrailingEmptyBlock();
+  const html = $("#fBody").innerHTML;
+  if (!plainText(html).length && !/<(img|table|hr)[\s>/]/i.test(html)){
+    $("#errBody").textContent = "正文不能为空";
+    $("#wrapBody").classList.add("is-error");
+    return;
+  }
+
   const ts = nowTs();
   state.list.unshift({
     id: ++seq,
     target: state.target,
     title: title,
-    bodyHtml: $("#fBody").innerHTML,
+    bodyMd: md,          /* 真相：Markdown 原文 */
+    bodyHtml: html,      /* 缓存：由 bodyMd 渲染而来 */
     publishAt: ts,
     author: CURRENT_USER
   });
@@ -1565,6 +1822,25 @@ function viewTitle(r){
   const d = new Date(r.publishAt);
   return d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日 更新";
 }
+/* 详情正文：默认渲染 MD，切一下能看库里的原文。
+   这是「正文以 Markdown 保存、展示时才解析」最直接的证据——
+   历史存量的 bodyMd 是打开时由 bodyHtml 反推出来的，新发布的直接就是发布时那份原文 */
+function renderViewBody(){
+  const r = state.list.find(function(x){ return x.id === state.viewId; });
+  if (!r) return;
+  const md = r.bodyMd != null ? r.bodyMd : htmlToMd(r.bodyHtml || "").md;
+  if (state.viewMd){
+    $("#viewContent").innerHTML = md.trim()
+      ? "<pre class=\"view-md\">" + escapeHtml(md) + "</pre>"
+      : "<div class=\"view-md view-md--empty\">这条公告没有 Markdown 源文</div>";
+  } else {
+    $("#viewContent").innerHTML = mdToHtmlCached(md);
+    resolveImgSrc($("#viewContent")); /* 假 CDN 短链 → 本次会话里刚上传的真图 */
+  }
+  $("#btnViewMd").textContent = state.viewMd ? "实际展示" : "Markdown 源文";
+  $("#btnViewMd").classList.toggle("is-on", state.viewMd);
+  $("#viewFrame").scrollTop = 0;
+}
 function openView(id){
   const r = state.list.find(function(x){ return x.id === id; });
   if (!r) return;
@@ -1574,27 +1850,28 @@ function openView(id){
   let badges = "<span class=\"fb-badge fb-badge--" + r.target + "\">" + TARGET_LABEL[r.target] + "</span>";
   if (r.legacy) badges += "<span class=\"fb-badge fb-badge--legacy\">历史数据</span>";
   $("#viewBadges").innerHTML = badges;
-  /* 正文原样渲染，仍是只读（无 contenteditable） */
-  $("#viewContent").innerHTML = r.bodyHtml;
+  /* 正文由 Markdown 解析而来，仍是只读（无 contenteditable） */
+  state.viewId = id;
+  state.viewMd = false;
+  renderViewBody();
   /* 页脚：发布者 + 完整发布时刻（与侧栏条目同格式）；author 缺失时不留孤立的「·」 */
   let foot = "";
   if (r.author) foot += "<span class=\"view-foot__author\">" + escapeHtml(r.author) + "</span>" +
                         "<span class=\"view-foot__sep\" aria-hidden=\"true\">·</span>";
   foot += "<span class=\"view-foot__time\">发布于 " + fmtFull(r.publishAt) + "</span>";
   $("#viewFootMeta").innerHTML = foot;
-  /* 换一条公告时把阅读框回到顶部，避免沿用上一条的滚动位置 */
-  $("#viewFrame").scrollTop = 0;
   /* toast 在顶部居中，会正好盖住弹窗标题；看详情时先收起 */
   $("#toast").hidden = true;
   $("#maskView").hidden = false;
 }
 function closeView(){
   $("#maskView").hidden = true;
+  state.viewId = null;
+  state.viewMd = false;
 }
 
 function init(){
-  /* 让回车生成 <p> 而不是 <div>，与展示端样式、段落级操作保持一致 */
-  try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch(err){}
+  /* 两个 tab 各一套草稿：切换只换源码，不重置编辑器 */
   $("#targetTabs").addEventListener("click", function(e){
     const b = e.target.closest("button[data-target]");
     if (!b || b.dataset.target === state.target) return;
@@ -1605,63 +1882,59 @@ function init(){
     else if (leaving) toast("「" + TARGET_LABEL[prev] + "」草稿已保留，切回去可继续写");
   });
 
-  $("#toolbar").addEventListener("mousedown", function(e){ if (e.target.closest("button")) e.preventDefault(); });
-  $("#toolbar").addEventListener("click", function(e){
-    const a = e.target.closest("button[data-align]");
-    if (a){
-      if (a.classList.contains("is-off")){ toast("列表内不支持对齐，项目符号会与文字错位", "warn"); return; }
-      applyAlign(a.dataset.align);
-      return;
-    }
-    const b = e.target.closest("button[data-cmd]");
-    if (!b) return;
-    withHistory(function(){ exec(b.dataset.cmd, null); });
-    $("#fBody").focus();
+  /* 工具条：格式包裹（粗 / 斜 / 删除线 / 行内代码） */
+  $("#mdBar").addEventListener("mousedown", function(e){ if (e.target.closest("button")) e.preventDefault(); });
+  $("#mdBar").addEventListener("click", function(e){
+    const w = e.target.closest("button[data-wrap]");
+    if (!w) return;
+    const kind = w.dataset.wrap;
+    if (kind === "bold") wrapSelection("**", "**", "加粗文字");
+    else if (kind === "italic") wrapSelection("*", "*", "斜体文字");
+    else if (kind === "strike") wrapSelection("~~", "~~", "删除线");
+    else if (kind === "code") wrapSelection("`", "`", "code");
   });
-  document.addEventListener("selectionchange", syncAlignOnSelection);
 
-  $("#btnUndo").addEventListener("click", doUndo);
-  $("#btnRedo").addEventListener("click", doRedo);
-
-  $("#btnLink").addEventListener("mousedown", function(e){ e.preventDefault(); });
-  $("#btnLink").addEventListener("click", function(){ saveRange(); hidePanels(); $("#linkPanel").hidden = false; $("#linkUrl").value = ""; $("#linkUrl").focus(); });
+  /* 链接：有选中就把选中文字当锚文本，没有就插占位 */
+  $("#btnLink").addEventListener("click", function(){
+    hidePanels();
+    $("#linkPanel").hidden = false;
+    $("#linkUrl").value = "";
+    $("#linkUrl").focus();
+  });
   $("#btnLinkCancel").addEventListener("click", function(){ $("#linkPanel").hidden = true; });
   $("#btnLinkOk").addEventListener("click", function(){
     const url = $("#linkUrl").value.trim();
     if (!/^https?:\/\//i.test(url)){ toast("链接需以 http:// 或 https:// 开头", "warn"); return; }
-    const sel = window.getSelection();
-    if (sel && sel.toString().trim()){ restoreRange(); withHistory(function(){ exec("createLink", url); }); }
-    else withHistory(function(){ insertHtmlAtRange("<a href=\"" + escapeHtml(url) + "\" target=\"_blank\" rel=\"noopener\">" + escapeHtml(url) + "</a>"); });
+    const ta = $("#mdSource");
+    const s = ta.selectionStart == null ? 0 : ta.selectionStart;
+    const e = ta.selectionEnd == null ? s : ta.selectionEnd;
+    const txt = (ta.value.slice(s, e) || "链接文字").replace(/\n/g, " ");
+    insertMdText("[" + txt + "](" + url + ")");
     $("#linkPanel").hidden = true;
     toast("已插入链接", "success");
   });
 
-  $("#btnImage").addEventListener("mousedown", function(e){ e.preventDefault(); });
-  $("#btnImage").addEventListener("click", function(){ saveRange(); hidePanels(); $("#imgPanel").hidden = false; $("#imgUrl").value = ""; $("#imgUrl").focus(); });
+  /* 图片：选文件即上传（Demo 假上传），拖拽与粘贴另两个入口 */
+  $("#btnImage").addEventListener("click", function(){
+    hidePanels();
+    $("#imgPanel").hidden = false;
+    $("#imgFile").value = "";
+  });
   $("#btnImgCancel").addEventListener("click", function(){ $("#imgPanel").hidden = true; });
-  $("#btnImgOk").addEventListener("click", function(){
-    const src = $("#imgUrl").value.trim();
-    const kind = classifyImageSrc(src);
-    if (kind === "empty"){ toast("请填写图片地址", "warn"); return; }
-    if (kind === "local") toast("检测到本地路径，已拦截；演示环境按「模拟上传服务端」插入占位图", "warn");
-    else toast("外链图片：请确认已获得授权，演示环境以占位图呈现", "warn");
-    let addedImg = null;
-    flushTyping();
-    withHistory(function(){
-      const before = new Set(Array.from($("#fBody").querySelectorAll("img")));
-      insertHtmlAtRange("<img src=\"" + IMG_PLACEHOLDER + "\" alt=\"演示图片\">");
-      state.savedRange = null;
-      splitImageBlocks();
-      normalizeTopLevelBlocks();
-      addedImg = Array.from($("#fBody").querySelectorAll("img")).filter(function(im){ return !before.has(im); })[0] || null;
-    });
-    placeCaretAfterImage(addedImg);
+  $("#imgFile").addEventListener("change", function(){
+    const file = this.files && this.files[0];
+    this.value = "";
+    if (!file) return;
     $("#imgPanel").hidden = true;
+    startUpload(file);
   });
 
-  /* 表格：工具栏插入空表 */
-  $("#btnTable").addEventListener("mousedown", function(e){ e.preventDefault(); });
-  $("#btnTable").addEventListener("click", function(){ saveRange(); hidePanels(); $("#tablePanel").hidden = false; $("#tblCols").focus(); });
+  /* 表格：面板给行列数，落到源码里是 GFM（表头 + 分隔行 + 空数据行） */
+  $("#btnTable").addEventListener("click", function(){
+    hidePanels();
+    $("#tablePanel").hidden = false;
+    $("#tblCols").focus();
+  });
   $("#btnTableCancel").addEventListener("click", function(){ $("#tablePanel").hidden = true; });
   $("#btnTableOk").addEventListener("click", function(){
     let cols = parseInt($("#tblCols").value, 10), rows = parseInt($("#tblRows").value, 10);
@@ -1670,70 +1943,80 @@ function init(){
     cols = Math.max(1, Math.min(cols, 10));
     rows = Math.max(1, Math.min(rows, 10));
     $("#tblCols").value = cols; $("#tblRows").value = rows;
-    const th = Array.from({length:cols}, function(){ return "<th>&nbsp;</th>"; }).join("");
-    const tr = Array.from({length:rows}, function(){ return "<tr>" + Array.from({length:cols}, function(){ return "<td><br></td>"; }).join("") + "</tr>"; }).join("");
-    withHistory(function(){ insertHtmlAtRange("<table><thead><tr>" + th + "</tr></thead><tbody>" + tr + "</tbody></table>"); });
+    const head = "| " + Array.from({length:cols}, function(_, i){ return "列" + (i + 1); }).join(" | ") + " |";
+    const divider = "| " + Array.from({length:cols}, function(){ return "---"; }).join(" | ") + " |";
+    const body = Array.from({length:rows}, function(){
+      return "| " + Array.from({length:cols}, function(){ return "  "; }).join(" | ") + " |";
+    });
+    insertMdBlock([head, divider].concat(body).join("\n"));
     $("#tablePanel").hidden = true;
-    toast("已插入 " + cols + " 列 × " + rows + " 行表格", "success");
+    toast("已插入 " + cols + " 列 × " + rows + " 行表格（GFM）", "success");
   });
 
-  /* 表格整体拖拽：常驻手柄 + 表格左边缘也能起拖 */
-  $("#fBody").addEventListener("mousedown", function(e){
-    if (dragState.active) return;
-    const block = handleHitBlock(e);
-    if (block) startTableDrag(e, block);
-  });
-  /* 内容变化 / 尺寸变化 / 滚动 / 窗口缩放时，手柄位置都要跟着表格走 */
-  $("#fBody").addEventListener("scroll", scheduleSyncHandles);
-  $("#fBody").addEventListener("input", scheduleSyncHandles);
-  window.addEventListener("resize", scheduleSyncHandles);
-  window.addEventListener("scroll", scheduleSyncHandles, true);
-  if (typeof ResizeObserver !== "undefined"){
-    new ResizeObserver(scheduleSyncHandles).observe($("#fBody"));
-  }
-  if (typeof MutationObserver !== "undefined"){
-    new MutationObserver(scheduleSyncHandles).observe($("#fBody"), { childList:true, subtree:true, characterData:true });
-  }
-  scheduleSyncHandles();
-
-  $("#btnMd").addEventListener("mousedown", function(e){ e.preventDefault(); });
-  $("#btnMd").addEventListener("click", function(){ saveRange(); hidePanels(); $("#mdPanel").hidden = false; $("#mdText").value = ""; $("#mdText").focus(); });
-  $("#btnMdCancel").addEventListener("click", function(){ $("#mdPanel").hidden = true; });
-  $("#btnMdOk").addEventListener("click", function(){
-    const md = $("#mdText").value;
-    if (!md.trim()){ toast("请粘贴 Markdown 文本", "warn"); return; }
-    withHistory(function(){ insertHtmlAtRange(mdToHtml(md)); });
-    $("#mdPanel").hidden = true;
-    toast("已一次性转换为富文本；转换后不支持反向转回 Markdown", "success");
+  $("#btnMdSplit").addEventListener("click", function(){ setMdView("split"); });
+  $("#btnMdPreview").addEventListener("click", function(){ setMdView("preview"); });
+  /* 预览是「看成品」：点链接不该把人带走；上传块的「重试 / 移除」走令牌回写源码 */
+  $("#mdPreview").addEventListener("click", function(e){
+    const a = e.target.closest("a[href]");
+    if (a) e.preventDefault();
+    const act = e.target.closest("[data-act]");
+    if (!act) return;
+    const box = act.closest("[data-token]");
+    const id = box ? Number(box.dataset.token) : 0;
+    if (!id) return;
+    if (act.dataset.act === "retry") retryUpload(id);
+    else if (act.dataset.act === "remove") removeUpload(id);
   });
 
-  $("#fBody").addEventListener("paste", function(e){
-    const cd = e.clipboardData || window.clipboardData;
-    const txt = cd && typeof cd.getData === "function" ? cd.getData("text/plain") : "";
-    if (txt && looksLikeMarkdown(txt)){
-      e.preventDefault();
-      withHistory(function(){ insertHtmlAtRange(mdToHtml(txt)); });
-      toast("检测到 Markdown，已一次性转换为富文本", "success");
+  $("#mdSource").addEventListener("input", function(){
+    if ($("#mdSplit").classList.contains("is-error")){
+      $("#mdSplit").classList.remove("is-error");
+      $("#wrapBody").classList.remove("is-error");
+      $("#errBody").textContent = "";
     }
-  });
-
-  /* 手工输入：按键前记基准，输入后防抖提交为一次撤销单位 */
-  $("#fBody").addEventListener("keydown", function(){
-    if (dragState.active) return;
-    if (state.typingBase === undefined) state.typingBase = $("#fBody").innerHTML;
-  });
-  $("#fBody").addEventListener("input", function(){
-    if (dragState.active) return;
-    if (state.typingBase === undefined) state.typingBase = $("#fBody").innerHTML;
-    if (state.typingTimer) clearTimeout(state.typingTimer);
-    state.typingTimer = setTimeout(flushTyping, 500);
+    if (mdPreviewTimer) clearTimeout(mdPreviewTimer);
+    mdPreviewTimer = setTimeout(function(){
+      mdPreviewTimer = null;
+      renderMdPreview();
+      syncMdScroll();
+    }, 150);
     syncTargetUI();
+  });
+  $("#mdSource").addEventListener("scroll", syncMdScroll);
+  /* Tab 在源码框里插两个空格，而不是把焦点跳走 */
+  $("#mdSource").addEventListener("keydown", function(e){
+    if (e.key !== "Tab") return;
+    e.preventDefault();
+    const el = e.target;
+    const start = el.selectionStart, end = el.selectionEnd;
+    if (typeof el.setRangeText === "function"){
+      el.setRangeText("  ", start, end, "end");
+    } else {
+      el.value = el.value.slice(0, start) + "  " + el.value.slice(end);
+      el.selectionStart = el.selectionEnd = start + 2;
+    }
+    renderMdPreview();
+  });
+  /* 粘贴截图：剪贴板里有图片文件就直接走上传，文本照常粘贴 */
+  $("#mdSource").addEventListener("paste", function(e){
+    const cd = e.clipboardData || window.clipboardData;
+    if (!cd) return;
+    const items = cd.items || [];
+    for (let i = 0; i < items.length; i++){
+      const it = items[i];
+      if (it && it.kind === "file" && /^image\//.test(it.type || "")){
+        const file = it.getAsFile && it.getAsFile();
+        if (file){ e.preventDefault(); startUpload(file); return; }
+      }
+    }
   });
 
   /* 标题变化也影响「另一个 tab 有草稿」的圆点 */
   $("#fTitle").addEventListener("input", syncTargetUI);
-
   $("#btnSave").addEventListener("click", commitSave);
+
+  /* 图片入口：源码框接拖拽（拖的落点不重要，令牌插在光标处） */
+  bindImageDrop($("#mdSource"));
 
   $(".history").addEventListener("click", function(e){
     const head = e.target.closest(".hist-yhead") || e.target.closest(".hist-mhead") || e.target.closest(".hist-dhead");
@@ -1751,11 +2034,19 @@ function init(){
   });
   $("#btnViewClose").addEventListener("click", closeView);
   $("#btnViewCloseFoot").addEventListener("click", closeView);
+  /* 详情里切换「渲染效果 / Markdown 源文」：证明正文在库里就是 MD */
+  $("#btnViewMd").addEventListener("click", function(){
+    state.viewMd = !state.viewMd;
+    renderViewBody();
+  });
 
   $("#demoLoad").addEventListener("click", function(e){
     e.preventDefault();
     /* demoRecords 内部用 ++seq 生成 id，seq 已经是最大 id，不要再按条数回写 */
     state.list = demoRecords();
+    /* 演示数据写的是 HTML，这里补一份等价的 Markdown：
+       存量公告「点开就有一条 MD 源文」正是正式版的迁移做法（一次性反推 + 落库） */
+    state.list.forEach(function(r){ if (r.bodyMd == null) r.bodyMd = htmlToMd(r.bodyHtml || "").md; });
     state.histOpen = { official: {}, release: {} };
     renderHistory();
     toast("已载入 " + state.list.length + " 条演示数据（含存量版本更新）");
@@ -1763,32 +2054,56 @@ function init(){
   $("#demoClear").addEventListener("click", function(e){ e.preventDefault(); state.list = []; seq = 0; state.histOpen = { official: {}, release: {} }; renderHistory(); toast("已清空数据"); });
 
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && !$("#maskView").hidden){ closeView(); return; }
-    const inEditor = document.activeElement === $("#fBody");
-    if (!inEditor) return;
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); doUndo(); }
-    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y"){ e.preventDefault(); doRedo(); }
+    if (e.key === "Escape" && !$("#maskView").hidden) closeView();
   });
+
+  /* 窄窗降级：进页面先按宽度决定「分栏」是否可用 */
+  syncMdViewport();
+  if (typeof window.matchMedia === "function"){
+    const mq = window.matchMedia("(max-width:1200px)");
+    if (mq && typeof mq.addEventListener === "function") mq.addEventListener("change", syncMdViewport);
+    else if (mq && typeof mq.addListener === "function") mq.addListener(syncMdViewport);
+  }
+  if (typeof window.addEventListener === "function") window.addEventListener("resize", syncMdViewport);
 
   window.__demo = {
     state: state,
+    IMG_PLACEHOLDER: IMG_PLACEHOLDER,
     fmtTime: fmtTime,
     fmtFull: fmtFull,
     mdToHtml: mdToHtml,
+    htmlToMd: htmlToMd,
+    currentMd: currentMd,
+    mdToHtmlCached: mdToHtmlCached,
+    isSafeImgSrc: isSafeImgSrc,
+    imageBaseName: imageBaseName,
+    renderViewBody: renderViewBody,
+    isRawHtmlLine: isRawHtmlLine,
+    sanitizeHtmlLine: sanitizeHtmlLine,
+    setMdView: setMdView,
+    applyMdView: applyMdView,
+    syncMdViewport: syncMdViewport,
+    renderMdPreview: renderMdPreview,
+    updateMdStatus: updateMdStatus,
+    wrapSelection: wrapSelection,
+    insertMdText: insertMdText,
+    insertMdBlock: insertMdBlock,
+    uploadImage: uploadImage,
+    startUpload: startUpload,
+    retryUpload: retryUpload,
+    removeUpload: removeUpload,
+    resolveImgSrc: resolveImgSrc,
+    pendingToken: pendingToken,
+    failedToken: failedToken,
+    UPLOADS: UPLOADS,
+    DEMO_MEDIA: DEMO_MEDIA,
+    setUploadLatency: function(ms){ demoUploadLatency = Number(ms) || 0; },
     looksLikeMarkdown: looksLikeMarkdown,
     classifyImageSrc: classifyImageSrc,
     matchesFilter: matchesFilter,
     renderHistory: renderHistory,
     openView: openView,
     resetForm: resetForm,
-    doUndo: doUndo,
-    doRedo: doRedo,
-    clearHistory: clearHistory,
-    pushUndo: pushUndo,
-    flushTyping: flushTyping,
-    applyAlign: applyAlign,
-    readAlign: readAlign,
-    syncAlignButtons: syncAlignButtons,
     switchTarget: switchTarget,
     syncTargetUI: syncTargetUI,
     isDirty: isDirty,
@@ -1808,6 +2123,7 @@ function init(){
 
   resetForm();
   renderHistory();
+  applyMdView("split");
 }
 init();
 </script>
